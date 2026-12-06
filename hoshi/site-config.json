@@ -1,0 +1,98 @@
+{
+ "site": {
+  "name": "星と禅 — 運命の四十九章",
+  "short_name": "星と禅",
+  "base_url": "https://musetag.kr/hoshi",
+  "operator": "星と禅 運営事務局",
+  "contact_email": "",
+  "contact_form_url": "",
+  "since": "2026-12"
+ },
+ "analytics": {
+  "ga4_id": ""
+ },
+ "adsense": {
+  "client": "",
+  "enabled": false,
+  "auto_ads": false,
+  "label": "スポンサーリンク",
+  "slots": {
+   "result_mid": "",
+   "result_end": "",
+   "page_mid": "",
+   "page_end": ""
+  }
+ },
+ "monetization": {
+  "full_reading": "button",
+  "modules": {
+   "affiliate": {
+    "enabled": false,
+    "title": "心を整えるためのおすすめ",
+    "disclosure": "※ このリンクには広告（アフィリエイト）が含まれます。",
+    "items": [
+     {
+      "id": "sample-book",
+      "label": "（例）仏さまの図鑑",
+      "note": "四十九枚に出てくる仏さまをもっと知りたい方に",
+      "url": "",
+      "topics": []
+     }
+    ]
+   },
+   "donation": {
+    "enabled": false,
+    "label": "星と禅を応援する",
+    "note": "鑑定はこれからも無料です。続けるための応援をいただけるとうれしいです。",
+    "url": ""
+   },
+   "line": {
+    "enabled": false,
+    "label": "今日の一枚をLINEで受け取る",
+    "url": ""
+   },
+   "paid_reading": {
+    "enabled": false,
+    "price_jpy": 480,
+    "checkout_url": "",
+    "_note": "유료 판매는 원어민 감수·특정상거래법 표기·결제 대행 계약 뒤에만 켠다 (docs/PLANNER_FINAL_REPORT.md NO-GO 조건)"
+   }
+  }
+ },
+ "experiments": {
+  "full_reading": {
+   "enabled": false,
+   "variants": {
+    "button": 50,
+    "open": 50
+   },
+   "_note": "button = 「深い鑑定書をひらく」를 눌러야 보임 / open = 처음부터 펼쳐 보임. 이긴 쪽을 monetization.full_reading 에 넣고 끈다"
+  }
+ },
+ "validation": {
+  "_help": "tools/revenue_check.py 가 site/revenue_log.csv 를 읽어 아래 기준으로 '켜기/유지/끄기'를 판정한다. 기준값은 우리가 정한 출발점이며 4주마다 실측으로 고친다.",
+  "min_weeks": 2,
+  "affiliate": {
+   "turn_on_weekly_sessions": 3000,
+   "keep_if_jpy_per_1000_sessions_vs_ads": 0.3
+  },
+  "line": {
+   "turn_on_weekly_readings": 1500
+  },
+  "paid_reading": {
+   "turn_on_weekly_readings": 3000,
+   "turn_on_full_open_rate": 0.35,
+   "requires": [
+    "원어민 일본어 감수",
+    "特定商取引法 표기",
+    "결제 대행 계약"
+   ]
+  },
+  "donation": {
+   "turn_on_weekly_sessions": 1000
+  },
+  "full_reading_experiment": {
+   "min_readings_per_variant": 500
+  }
+ }
+}
