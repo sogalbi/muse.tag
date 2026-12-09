@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가게 정보 입력 | 홈페이지 제작 신청 | 뮤즈태그</title>
+<meta name="description" content="홈페이지에 들어갈 가게 정보를 휴대폰으로 바로 입력하세요. 입력 내용은 자동으로 저장되고, 마지막에 한 장으로 정리됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="홈페이지 제작 신청서 (가게 정보 입력)">
+<meta property="og:description" content="휴대폰으로 바로 입력하고, 정리된 내용을 채팅으로 보내 주세요.">
+<meta property="og:image" content="https://musetag.kr/homepage/assets/img/og.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="stylesheet" href="assets/css/style.css?v=01e2f6eded">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" data-v="brand">뮤즈태그<small>홈페이지 제작 신청서</small></a>
+    <a class="mini" href="./#price">가격 보기</a>
+  </div>
+</header>
+
+<div class="progress"><div class="wrap">
+  <div class="bar"><i id="bar"></i></div>
+  <div class="txt"><span id="count">꼭 적을 칸 0 / 0</span><span class="saved" id="saved"></span></div>
+</div></div>
+
+<main class="wrap">
+<div class="form-head">
+  <h1 style="font-size:28px">가게 정보 입력</h1>
+  <p class="desc" style="margin-bottom:6px">아는 것만 적으셔도 됩니다. <b style="color:#c2410c">필수</b> 표시만 채우면 보낼 수 있고, 나머지는 확인 연락 때 여쭤봅니다.</p>
+  <p class="note" style="margin:0">적는 대로 이 휴대폰에 저장돼서, 나갔다 와도 이어서 쓸 수 있습니다.</p>
+</div>
+
+<form id="f" novalidate>
+
+  <!-- 1 상품 -->
+  <fieldset data-sec="상품">
+    <legend><span class="num">1</span>상품 고르기</legend>
+    <p class="fs-desc">잘 모르겠으면 사진형으로 고르세요. 상담하면서 바꿀 수 있습니다.</p>
+    <div class="field" data-label="상품" data-req>
+      <div class="choices" id="plan-choices"></div>
+      <p class="err">상품을 골라 주세요.</p>
+    </div>
+  </fieldset>
+
+  <!-- 2 가게 -->
+  <fieldset data-sec="가게 기본 정보">
+    <legend><span class="num">2</span>가게 기본 정보</legend>
+    <div class="field" data-label="상호" data-req>
+      <label for="shop">상호<span class="req">필수</span></label>
+      <input type="text" id="shop" name="shop" autocomplete="organization">
+      <p class="err">상호를 적어 주세요.</p>
+    </div>
+    <div class="field" data-label="업종" data-req>
+      <label for="kind">업종<span class="req">필수</span></label>
+      <span class="hint">예: 국밥집, 네일숍, 자동차 정비, 필라테스</span>
+      <input type="text" id="kind" name="kind">
+      <p class="err">업종을 적어 주세요.</p>
+    </div>
+    <div class="field" data-label="한 줄 소개">
+      <label for="oneline">한 줄 소개<span class="opt">선택</span></label>
+      <span class="hint">손님에게 우리 가게를 한마디로 소개한다면. 예: 인계동에서 20년째 국밥 끓이는 집</span>
+      <input type="text" id="oneline" name="oneline">
+    </div>
+    <div class="field" data-label="주소" data-req>
+      <label for="addr">주소<span class="req">필수</span></label>
+      <span class="hint">출장이나 온라인으로만 하시면 "출장"이라고 적어 주세요.</span>
+      <input type="text" id="addr" name="addr" autocomplete="street-address">
+      <p class="err">주소를 적어 주세요.</p>
+    </div>
+    <div class="field" data-label="영업시간">
+      <label for="hours">영업시간<span class="opt">선택</span></label>
+      <span class="hint">예: 매일 11:00~21:00, 쉬는 시간 15:00~17:00</span>
+      <input type="text" id="hours" name="hours">
+    </div>
+    <div class="field" data-label="휴무일">
+      <label for="off">휴무일<span class="opt">선택</span></label>
+      <input type="text" id="off" name="off">
+    </div>
+    <div class="field" data-label="가게 전화">
+      <label for="shopTel">홈페이지에 올릴 가게 전화<span class="opt">선택</span></label>
+      <input type="tel" id="shopTel" name="shopTel" inputmode="tel">
+    </div>
+    <div class="field" data-label="예약·주문 링크">
+      <label for="booking">예약·주문 링크<span class="opt">선택</span></label>
+      <span class="hint">네이버 예약, 배달앱, 카카오 채널 등. 있으면 버튼으로 달아 드립니다.</span>
+      <input type="text" id="booking" name="booking" inputmode="url">
+    </div>
+    <div class="field" data-label="주차">
+      <label for="parking">주차<span class="opt">선택</span></label>
+      <span class="hint">예: 건물 뒤 3대, 근처 공영주차장 1시간 무료</span>
+      <input type="text" id="parking" name="parking">
+    </div>
+  </fieldset>
+
+  <!-- 3 메뉴 -->
+  <fieldset data-sec="메뉴·서비스와 자랑거리">
+    <legend><span class="num">3</span>메뉴·서비스와 자랑거리</legend>
+    <p class="fs-desc">홈페이지 글은 여기 적어 주신 말로 씁니다. 짧게 적으셔도 저희가 다듬습니다.</p>
+    <div class="field" data-label="메뉴·서비스와 가격">
+      <label for="menu">메뉴·서비스와 가격<span class="opt">선택</span></label>
+      <span class="hint">한 줄에 하나씩. 메뉴판 사진을 채팅으로 보내 주셔도 됩니다.<br>예: 순대국 9,000원</span>
+      <textarea id="menu" name="menu"></textarea>
+    </div>
+    <div class="field" data-label="우리 가게를 골라야 하는 이유">
+      <span class="label">손님이 우리 가게를 골라야 하는 이유 3가지<span class="opt">선택</span></span>
+      <span class="hint">다른 가게와 다른 점. 예: 매일 아침 직접 삶는 머리고기</span>
+      <div style="display:grid;gap:8px">
+        <input type="text" name="why1" aria-label="이유 1" placeholder="1.">
+        <input type="text" name="why2" aria-label="이유 2" placeholder="2.">
+        <input type="text" name="why3" aria-label="이유 3" placeholder="3.">
+      </div>
+    </div>
+    <div class="field" data-label="손님이 자주 묻는 것">
+      <label for="faq">손님이 자주 묻는 것<span class="opt">선택</span></label>
+      <span class="hint">예: 단체 예약 되나요? 반려견 데려가도 되나요?</span>
+      <textarea id="faq" name="faq" style="min-height:80px"></textarea>
+    </div>
+  </fieldset>
+
+  <!-- 4 사진·자료 -->
+  <fieldset data-sec="사진과 자료">
+    <legend><span class="num">4</span>사진과 자료</legend>
+    <div class="box"><b>사진은 이 페이지에 올리지 않습니다</b>원본 그대로 <span class="send-where">당근 채팅</span>으로 보내 주시거나, 사진이 많으면 구글 드라이브·네이버 MYBOX 같은 곳에 모아 링크를 적어 주세요.</div>
+    <div class="field" data-label="사진 보내는 방법" data-req>
+      <span class="label">사진 보내는 방법<span class="req">필수</span></span>
+      <div class="choices">
+        <div class="choice"><input type="radio" name="photoWay" id="pw1" value="chat"><label for="pw1"><span class="send-where">당근 채팅</span>으로 보낼게요</label></div>
+        <div class="choice"><input type="radio" name="photoWay" id="pw2" value="link"><label for="pw2">링크로 드릴게요<small>구글 드라이브, 네이버 MYBOX 등</small></label></div>
+      </div>
+      <p class="err">사진 보내는 방법을 골라 주세요.</p>
+    </div>
+    <div class="field" data-label="사진 링크" id="photoLinkField" hidden>
+      <label for="photoLink">사진 모아 둔 곳 링크</label>
+      <input type="text" id="photoLink" name="photoLink" inputmode="url">
+    </div>
+    <div class="field" data-label="사진 장수">
+      <label for="photoCount">사진은 몇 장쯤 되나요?<span class="opt">선택</span></label>
+      <select id="photoCount" name="photoCount">
+        <option value="">고르기</option>
+        <option>5장보다 적어요</option>
+        <option>5~10장</option>
+        <option>10~30장</option>
+        <option>30장 넘어요</option>
+      </select>
+    </div>
+    <div class="field" data-label="첫 화면에 걸고 싶은 사진">
+      <label for="mainPhoto">첫 화면에 크게 걸고 싶은 사진<span class="opt">선택</span></label>
+      <span class="hint">예: 간판이 보이는 가게 앞 사진, 대표 메뉴 사진</span>
+      <input type="text" id="mainPhoto" name="mainPhoto">
+    </div>
+    <div class="field" data-label="로고">
+      <span class="label">로고<span class="opt">선택</span></span>
+      <div class="choices cols">
+        <div class="choice"><input type="radio" name="logo" id="lg1" value="have"><label for="lg1">있어요<small>파일로 보낼게요</small></label></div>
+        <div class="choice"><input type="radio" name="logo" id="lg2" value="none"><label for="lg2">없어요<small>상호 글자로 만들어 주세요</small></label></div>
+      </div>
+    </div>
+
+    <div class="box warm" id="linkNeed" hidden><b>맞춤형·큰 사이트는 자료 주소가 필요합니다</b>블로그, 인스타, 옛 홈페이지 중 하나는 적어 주세요.</div>
+    <div class="field" data-label="네이버 블로그">
+      <label for="blog">네이버 블로그 주소<span class="opt" data-linkopt>선택</span></label>
+      <input type="text" id="blog" name="blog" inputmode="url" placeholder="blog.naver.com/...">
+    </div>
+    <div class="field" data-label="인스타그램">
+      <label for="insta">인스타그램 계정<span class="opt" data-linkopt>선택</span></label>
+      <input type="text" id="insta" name="insta" placeholder="@계정이름">
+    </div>
+    <div class="field" data-label="옛 홈페이지">
+      <label for="oldsite">지금 쓰는 홈페이지<span class="opt" data-linkopt>선택</span></label>
+      <input type="text" id="oldsite" name="oldsite" inputmode="url">
+    </div>
+    <div class="field" data-label="네이버 지도·플레이스">
+      <label for="place">네이버 지도·플레이스 주소<span class="opt">선택</span></label>
+      <span class="hint">길찾기 버튼과 지도에 씁니다.</span>
+      <input type="text" id="place" name="place" inputmode="url">
+    </div>
+    <p class="err" id="linkErr" style="margin:-8px 0 18px">블로그, 인스타, 옛 홈페이지 중 하나는 적어 주세요.</p>
+    <div class="field" data-label="사진·글 사용 확인" data-req>
+      <label class="agree"><input type="checkbox" name="rights" value="yes"><span>직접 찍었거나 써도 되는 사진과 글만 보냅니다<small>남의 사진이나 글을 쓰면 저작권 문제가 생길 수 있습니다.</small></span></label>
+      <p class="err">확인에 체크해 주세요.</p>
+    </div>
+  </fieldset>
+
+  <!-- 5 스타일 -->
+  <fieldset data-sec="원하는 스타일">
+    <legend><span class="num">5</span>원하는 스타일</legend>
+    <p class="fs-desc">정하기 어려우면 비워 두세요. 사진을 보고 어울리게 잡아 드립니다.</p>
+    <div class="field" data-label="분위기">
+      <span class="label">분위기<span class="opt">여러 개 골라도 돼요</span></span>
+      <div class="chips" id="moods"></div>
+    </div>
+    <div class="field" data-label="원하는 색">
+      <label for="color">원하는 색<span class="opt">선택</span></label>
+      <span class="hint">예: 간판 색인 남색, 로고의 주황색</span>
+      <input type="text" id="color" name="color">
+    </div>
+    <div class="field" data-label="참고하고 싶은 곳">
+      <label for="ref">참고하고 싶은 홈페이지·인스타<span class="opt">선택</span></label>
+      <span class="hint">주소와 마음에 드는 점을 같이 적어 주세요.</span>
+      <textarea id="ref" name="ref" style="min-height:80px"></textarea>
+    </div>
+    <div class="field" data-label="꼭 넣을 것">
+      <label for="must">꼭 넣을 것<span class="opt">선택</span></label>
+      <textarea id="must" name="must" style="min-height:80px"></textarea>
+    </div>
+    <div class="field" data-label="빼야 할 것·쓰면 안 되는 말">
+      <label for="mustNot">빼야 할 것, 쓰면 안 되는 말<span class="opt">선택</span></label>
+      <textarea id="mustNot" name="mustNot" style="min-height:80px"></textarea>
+    </div>
+  </fieldset>
+
+  <!-- 6 호스팅 -->
+  <fieldset data-sec="호스팅·도메인">
+    <legend><span class="num">6</span>호스팅·도메인</legend>
+    <div class="box warm"><b>이 부분은 사장님이 직접 하십니다</b>호스팅과 도메인 신청·요금, 서버 관리, 다 올린 뒤 내용 바꾸기는 저희 작업에 들어가지 않습니다. 저희는 완성 파일과 올리는 방법 안내서까지 드립니다.</div>
+    <div class="field" data-label="원하시는 호스팅" data-req>
+      <span class="label">홈페이지를 올릴 곳(호스팅)<span class="req">필수</span></span>
+      <span class="hint">완성 파일은 어느 웹호스팅에나 올릴 수 있는 형태로 드립니다.</span>
+      <div class="choices">
+        <div class="choice"><input type="radio" name="host" id="h1" value="카페24"><label for="h1">카페24</label></div>
+        <div class="choice"><input type="radio" name="host" id="h2" value="가비아"><label for="h2">가비아</label></div>
+        <div class="choice"><input type="radio" name="host" id="h3" value="other"><label for="h3">다른 곳<small>업체 이름을 적어 주세요</small></label></div>
+        <div class="choice"><input type="radio" name="host" id="h4" value="free"><label for="h4">무료로 올리는 곳<small>Netlify 같은 무료 서비스</small></label></div>
+        <div class="choice"><input type="radio" name="host" id="h5" value="none"><label for="h5">아직 정하지 않았어요<small>만드는 동안 정하셔도 됩니다</small></label></div>
+      </div>
+      <p class="err">하나를 골라 주세요.</p>
+    </div>
+    <div class="field" data-label="호스팅 업체 이름" id="hostEtcField" hidden>
+      <label for="hostEtc">호스팅 업체 이름</label>
+      <input type="text" id="hostEtc" name="hostEtc">
+    </div>
+    <div class="field" data-label="도메인" data-req>
+      <span class="label">도메인(www 주소)이 있나요?<span class="req">필수</span></span>
+      <div class="choices">
+        <div class="choice"><input type="radio" name="domain" id="d1" value="have"><label for="d1">있어요</label></div>
+        <div class="choice"><input type="radio" name="domain" id="d2" value="none"><label for="d2">없어요</label></div>
+        <div class="choice"><input type="radio" name="domain" id="d3" value="unknown"><label for="d3">잘 모르겠어요</label></div>
+      </div>
+      <p class="err">하나를 골라 주세요.</p>
+    </div>
+    <div class="field" data-label="도메인 주소" id="domainField" hidden>
+      <label for="domainName">도메인 주소</label>
+      <input type="text" id="domainName" name="domainName" placeholder="www.우리가게.com">
+    </div>
+    <div class="field" data-label="올리는 사람" data-req>
+      <span class="label">완성 파일은 누가 올리나요?<span class="req">필수</span></span>
+      <div class="choices">
+        <div class="choice"><input type="radio" name="uploader" id="u1" value="me"><label for="u1">제가 직접 올릴게요<small>안내서를 보고 따라 하시면 됩니다</small></label></div>
+        <div class="choice"><input type="radio" name="uploader" id="u2" value="other"><label for="u2">아는 분이나 담당자가 올려요</label></div>
+      </div>
+      <p class="err">하나를 골라 주세요.</p>
+    </div>
+    <div class="field" data-label="올리는 분 연락처" id="uploaderField" hidden>
+      <label for="uploaderInfo">올리는 분 이름과 연락처</label>
+      <span class="hint">완성 파일을 이분께도 같이 보내 드릴 수 있습니다.</span>
+      <input type="text" id="uploaderInfo" name="uploaderInfo">
+    </div>
+    <div class="field" data-label="호스팅 확인" data-req>
+      <label class="agree"><input type="checkbox" name="hostAgree" value="yes"><span>호스팅·도메인 신청과 요금, 서버 관리, 다 올린 뒤 내용 바꾸기는 제가 한다는 걸 확인했어요</span></label>
+      <p class="err">확인에 체크해 주세요.</p>
+    </div>
+  </fieldset>
+
+  <!-- 7 신청인 -->
+  <fieldset data-sec="신청하시는 분" style="border-bottom:0">
+    <legend><span class="num">7</span>신청하시는 분</legend>
+    <div class="field" data-label="이름" data-req>
+      <label for="name">이름<span class="req">필수</span></label>
+      <input type="text" id="name" name="name" autocomplete="name">
+      <p class="err">이름을 적어 주세요.</p>
+    </div>
+    <div class="field" data-label="휴대폰" data-req>
+      <label for="phone">휴대폰 번호<span class="req">필수</span></label>
+      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      <p class="err">휴대폰 번호를 확인해 주세요.</p>
+    </div>
+    <div class="field" data-label="연락 편한 시간">
+      <label for="contactTime">연락 편한 시간<span class="opt">선택</span></label>
+      <input type="text" id="contactTime" name="contactTime" placeholder="예: 평일 오후 3~5시">
+    </div>
+    <div class="field" data-label="원하는 완성 날짜">
+      <label for="wishDate">원하는 완성 날짜<span class="opt">선택</span></label>
+      <span class="hint">맞추기 어려우면 확인 연락 때 미리 말씀드립니다.</span>
+      <input type="date" id="wishDate" name="wishDate">
+    </div>
+    <div class="field" data-label="더 하실 말씀">
+      <label for="memo">더 하실 말씀<span class="opt">선택</span></label>
+      <textarea id="memo" name="memo" style="min-height:80px"></textarea>
+    </div>
+    <div class="field" data-label="제작 사례 소개">
+      <label class="agree"><input type="checkbox" name="showcase" value="yes"><span>완성 뒤 제작 사례로 소개해도 좋아요<span class="opt">선택</span><small>상호와 화면이 제안서 사례에 실립니다. 체크하지 않아도 제작과는 상관없습니다.</small></span></label>
+    </div>
+    <div class="field" data-label="진행 조건 확인" data-req>
+      <label class="agree"><input type="checkbox" name="terms" value="yes"><span>진행 순서와 환불 기준을 확인했어요<small id="termsTxt">계약금 50%로 시작, 잔금은 시안을 보고 냅니다. 시안 전에 취소하면 계약금 전액 환불. <a href="./#price" target="_blank">자세히 보기</a></small></span></label>
+      <p class="err">확인에 체크해 주세요.</p>
+    </div>
+  </fieldset>
+
+  <div style="padding:10px 0 30px">
+    <button type="submit" class="btn btn-main">입력 끝, 내용 확인하기</button>
+    <p class="note" style="text-align:center" id="missing"></p>
+  </div>
+</form>
+
+<!-- 결과 -->
+<section class="result" id="result" hidden>
+  <h2>다 됐습니다. 이제 보내 주세요</h2>
+  <ol class="how" id="howList">
+    <li>아래 <b>[내용 복사하기]</b>를 누릅니다.</li>
+    <li><b class="send-where">당근 채팅</b>방에 붙여 넣어 보냅니다.</li>
+    <li>같은 채팅방에 매장 사진을 보냅니다.</li>
+  </ol>
+  <div class="btn-row" style="margin-bottom:14px">
+    <button type="button" class="btn btn-main" id="copyBtn">내용 복사하기</button>
+    <a class="btn btn-line" id="kakaoBtn" hidden>카카오톡으로 보내기</a>
+    <a class="btn btn-line" id="smsBtn" hidden>문자로 보내기</a>
+    <a class="btn btn-line" id="mailBtn" hidden>메일로 보내기</a>
+    <button type="button" class="btn btn-line" id="saveBtn">파일로 저장하기</button>
+  </div>
+  <pre id="out"></pre>
+  <p class="note">입금 계좌는 확인 연락 때 채팅으로만 알려 드립니다. 다른 곳에서 계좌를 안내받으셨다면 입금하지 마시고 먼저 확인해 주세요.</p>
+  <button type="button" class="btn btn-line" id="editBtn" style="margin-top:10px">내용 고치기</button>
+  <p style="text-align:center;margin-top:22px"><button type="button" id="resetBtn" style="background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer">입력한 내용 지우고 처음부터 쓰기</button></p>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/config.js?v=376ad2349b"></script>
+<script src="assets/js/common.js?v=f3221cd0a4"></script>
+<script src="assets/js/apply.js?v=2fed697ef5"></script>
+</body>
+</html>
