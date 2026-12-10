@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="자이언트플라워 꽃 심볼">
+  <!-- 큰 꽃송이: 꽃잎 여섯 장이 겹친 원 -->
+  <circle cx="43" cy="30" r="11"/>
+  <circle cx="37.5" cy="39.53" r="11"/>
+  <circle cx="26.5" cy="39.53" r="11"/>
+  <circle cx="21" cy="30" r="11"/>
+  <circle cx="26.5" cy="20.47" r="11"/>
+  <circle cx="37.5" cy="20.47" r="11"/>
+  <circle cx="32" cy="30" r="3.6" fill="currentColor" stroke="none"/>
+  <!-- 긴 줄기와 잎 -->
+  <path d="M32 52V90"/>
+  <path d="M32 76C36 70 42 67 48 66C46 72 40 75 32 76Z"/>
+  <!-- 대형 조화를 세우는 둥근 받침 -->
+  <ellipse cx="32" cy="92" rx="13" ry="3.2"/>
+</svg>

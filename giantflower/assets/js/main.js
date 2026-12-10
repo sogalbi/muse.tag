@@ -59,6 +59,16 @@ const CONTACT = {
     show('복사했어요. 카톡이나 문자 창에 붙여 넣으세요.');
   });
 
+  // 컬렉션 탭 필터: 눌린 탭에 맞는 꽃만 보인다 (JS가 없으면 전부 보인다)
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const f = tab.dataset.filter;
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      document.querySelectorAll('#grid > li').forEach((li) => { li.hidden = f !== 'all' && li.dataset.cat !== f; });
+    });
+  });
+
   // 크게 보기
   const viewer = document.getElementById('viewer');
   const vImg = document.getElementById('vImg');
@@ -71,12 +81,15 @@ const CONTACT = {
       opener = card;
       current = card.querySelector('.card__name').textContent;
       vImg.src = card.dataset.img;
+      vImg.style.maxWidth = '';
       vImg.alt = current;
       vName.textContent = current;
       vDesc.textContent = card.querySelector('.card__desc').textContent;
       if (viewer.showModal) viewer.showModal(); else viewer.setAttribute('open', '');
     });
   });
+  // 작은 사진을 늘려 흐리게 보이지 않도록 원래 크기의 1.1배까지만 보여 준다
+  vImg.addEventListener('load', () => { if (vImg.naturalWidth) vImg.style.maxWidth = Math.round(vImg.naturalWidth * 1.1) + 'px'; });
   function close() {
     if (viewer.close) viewer.close(); else viewer.removeAttribute('open');
   }
