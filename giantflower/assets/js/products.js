@@ -1,0 +1,48 @@
+// 자이언트플라워 상품 목록 — 상품을 더하거나 빼려면 여기만 고친다.
+// img: assets/img/p/ 안의 파일 이름, w·h: 사진 크기(픽셀), cat: 아래 CATS 의 키
+// 번호(no)는 한 번 정하면 바꾸지 않는다(손님이 번호로 문의하므로). 새 상품은 마지막 번호 다음으로.
+window.CATS = [
+  { key: 'paper',   name: '종이꽃',     thumb: 'pink-wide.jpg',       desc: '주름 종이를 겹겹이 접어 만든 꽃이에요.' },
+  { key: 'organza', name: '오간자·웨딩', thumb: 'peony-pink-blue.jpg', desc: '빛이 비치는 얇은 천으로 만든 꽃이에요. 웨딩과 쇼윈도에 많이 세워요.' },
+  { key: 'light',   name: 'LED·전동',   thumb: 'led-camellia.jpg',    desc: '꽃잎에 불이 들어오거나, 전원을 켜면 꽃잎이 열리고 닫혀요. 전원이 있는 자리에 세워요.' },
+  { key: 'point',   name: '장미·나비',   thumb: 'yellow-rose.jpg',     desc: '큰 장미와 나비 장식이에요. 다른 꽃 사이에 섞어 포인트로 써요.' },
+];
+
+window.PRODUCTS = [
+  { no: 'GF-001', cat: 'paper', name: '크림 양귀비 세 송이', desc: '둥근 받침 하나에 높이가 다른 세 송이', img: 'cream-poppy-trio.jpg', w: 1200, h: 1200 },
+  { no: 'GF-002', cat: 'paper', name: '옐로·핑크 양귀비', desc: '사람 키보다 높이 올라오는 양귀비', img: 'poppy-tall.jpg', w: 540, h: 800 },
+  { no: 'GF-003', cat: 'paper', name: '핑크 큰잎 꽃', desc: '넓은 꽃잎을 펼친 한 송이, 노란 수술', img: 'pink-wide.jpg', w: 1200, h: 1200 },
+  { no: 'GF-004', cat: 'paper', name: '양귀비 정원 세트', desc: '갈대와 풀을 섞은 둥근 화단 위 양귀비', img: 'poppy-garden.jpg', w: 808, h: 1200 },
+  { no: 'GF-005', cat: 'paper', name: '아이보리 양귀비', desc: '연노랑이 도는 양귀비 세 송이', img: 'ivory-poppy.jpg', w: 800, h: 800 },
+  { no: 'GF-006', cat: 'paper', name: '샴페인 주름꽃', desc: '흰 주름 종이를 크게 펼친 꽃', img: 'champagne-crepe.jpg', w: 800, h: 800 },
+  { no: 'GF-007', cat: 'paper', name: '크림 주름꽃', desc: '주름 결이 크게 살아 있는 크림색 꽃', img: 'cream-crepe.jpg', w: 800, h: 800 },
+  { no: 'GF-008', cat: 'paper', name: '양귀비 꽃밭 세트', desc: '색이 다른 양귀비 여러 송이를 화단과 함께', img: 'poppy-mall.jpg', w: 800, h: 800 },
+  { no: 'GF-009', cat: 'paper', name: '핑크 양귀비 꽃밭', desc: '잔꽃 화단 위로 핑크 양귀비가 올라온 세트', img: 'pink-poppy-bed.jpg', w: 800, h: 800 },
+  { no: 'GF-010', cat: 'paper', name: '블러시 주름꽃', desc: '구김 결을 살린 연분홍 한 송이', img: 'blush-arch.jpg', w: 1200, h: 1200 },
+  { no: 'GF-011', cat: 'paper', name: '레드 대형꽃', desc: '꽃잎을 겹겹이 쌓은 진한 빨강', img: 'red-single.jpg', w: 800, h: 800 },
+  { no: 'GF-012', cat: 'paper', name: '레드 대형꽃 두 송이', desc: '높이가 다른 두 송이를 나란히', img: 'red-pair.jpg', w: 750, h: 750 },
+  { no: 'GF-013', cat: 'paper', name: '레드 주름꽃', desc: '주름 종이 결이 크게 보이는 꽃송이', img: 'red-crepe.jpg', w: 600, h: 600 },
+  { no: 'GF-014', cat: 'paper', name: '레드 웨딩꽃', desc: '포토월 옆에 세우는 빨강 꽃', img: 'red-wedding.jpg', w: 800, h: 800 },
+  { no: 'GF-015', cat: 'paper', name: '오렌지·옐로 모란', desc: '주황과 노랑, 따뜻한 색 두 송이', img: 'orange-peony.jpg', w: 490, h: 384 },
+  { no: 'GF-016', cat: 'paper', name: '해바라기', desc: '노란 해바라기와 꽃봉오리', img: 'sunflower.jpg', w: 754, h: 554 },
+  { no: 'GF-017', cat: 'paper', name: '라벤더 아가판서스', desc: '긴 잎 위로 둥근 보라 꽃', img: 'agapanthus.jpg', w: 514, h: 460 },
+  { no: 'GF-018', cat: 'organza', name: '핑크 오간자 아치', desc: '웨딩 아치 위에 얹은 큰 오간자 꽃', img: 'organza-arch.jpg', w: 800, h: 800 },
+  { no: 'GF-019', cat: 'organza', name: '오간자 쇼윈도 세트', desc: '색이 다른 오간자 꽃을 진열장 안에', img: 'organza-window.jpg', w: 1200, h: 1200 },
+  { no: 'GF-020', cat: 'organza', name: '오간자 양귀비 세트', desc: '비치는 꽃잎에 색을 물들인 양귀비', img: 'organza-poppy.jpg', w: 1194, h: 955 },
+  { no: 'GF-021', cat: 'organza', name: '핑크·블루 작약', desc: '핑크와 하늘색 망사 작약 세 송이', img: 'peony-pink-blue.jpg', w: 1200, h: 1200 },
+  { no: 'GF-022', cat: 'organza', name: '핑크 오간자 모란', desc: '비치는 얇은 천을 겹친 꽃잎', img: 'pink-organza.jpg', w: 514, h: 460 },
+  { no: 'GF-023', cat: 'organza', name: '아이보리 웨딩꽃', desc: '쇼윈도에 세우는 아이보리 한 송이', img: 'ivory-wedding.jpg', w: 490, h: 375 },
+  { no: 'GF-024', cat: 'organza', name: '화이트 레이스 나비꽃', desc: '레이스 꽃과 나비를 엮은 웨딩 장식', img: 'white-lace.jpg', w: 490, h: 384 },
+  { no: 'GF-025', cat: 'organza', name: '화이트 대형꽃', desc: '트리 옆에 두는 겨울 연출', img: 'white-xmas.jpg', w: 1080, h: 1000 },
+  { no: 'GF-026', cat: 'organza', name: '실버 펄 꽃', desc: '은빛 펄이 도는 꽃을 아치처럼', img: 'silver-eva.jpg', w: 490, h: 394 },
+  { no: 'GF-027', cat: 'light', name: '전동 개폐 모란 세트', desc: '전원을 꽂으면 꽃잎이 열리고 닫히는 모란 여러 송이', img: 'opening-peony.jpg', w: 800, h: 595 },
+  { no: 'GF-028', cat: 'light', name: 'LED 동백', desc: '꽃잎 테두리에 불이 들어와요', img: 'led-camellia.jpg', w: 514, h: 460 },
+  { no: 'GF-029', cat: 'light', name: 'LED 모란', desc: '여러 색 모란에 테두리 조명', img: 'led-peony.jpg', w: 490, h: 375 },
+  { no: 'GF-030', cat: 'light', name: 'LED 모란 꽃밭', desc: '불 켜지는 모란을 한 무더기로', img: 'led-peony-bed.jpg', w: 514, h: 460 },
+  { no: 'GF-031', cat: 'light', name: '전동 개폐꽃', desc: '전원을 켜면 꽃잎이 열리고 닫혀요', img: 'opening-flower.jpg', w: 490, h: 394 },
+  { no: 'GF-032', cat: 'point', name: '옐로 대형 장미', desc: '겹겹이 말린 노란 꽃잎', img: 'yellow-rose.jpg', w: 1200, h: 1200 },
+  { no: 'GF-033', cat: 'point', name: '벨벳 장미 꽃밭', desc: '벨벳 천으로 만든 빨간 장미', img: 'velvet-rose.jpg', w: 490, h: 389 },
+  { no: 'GF-034', cat: 'point', name: '주름 종이 장미', desc: '구겨진 종이 결이 보이는 큰 장미', img: 'crepe-rose.jpg', w: 490, h: 384 },
+  { no: 'GF-035', cat: 'point', name: '양귀비와 나비', desc: '빨간 양귀비 사이에 나비를 얹은 세트', img: 'poppy-butterfly.jpg', w: 514, h: 460 },
+  { no: 'GF-036', cat: 'point', name: '대형 나비 장식', desc: '꽃 사이에 꽂는, 날개가 비치는 나비', img: 'butterflies.jpg', w: 514, h: 460 },
+];
