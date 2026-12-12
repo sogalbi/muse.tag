@@ -1,4 +1,4 @@
-/* 자이언트플라워 v4 — 꽉 찬 쇼핑몰형(참고: 꾸까). 검정 + 양귀비 주황 + 색 띠, 굵은 글씨. */
+/* 자이언트플라워 v5 — 꽉 찬 쇼핑몰형(참고: 꾸까) + 온라인 쇼룸(공간별 큰 사진). 검정 + 양귀비 주황 + 색 띠, 굵은 글씨. */
 :root{
   --ink:#141414; --char:#1B1B1B;
   --accent:#FF5B3A; --accent-d:#A8321A;
@@ -390,6 +390,74 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
   .fab small{grid-column:1/-1;font-size:12px;font-weight:700}
   .fab .count{background:var(--ink);color:#fff}
   .fab:hover{transform:translateY(-2px)}
+}
+
+/* 온라인 쇼룸 — 공간별 큰 사진 + 그 사진 속 꽃 */
+.room{background:var(--gray);padding:44px 0 48px}
+.room__tabs{display:flex;gap:8px;overflow-x:auto;margin:18px -16px 0;padding:0 16px 14px;scrollbar-width:none}
+.room__tabs::-webkit-scrollbar{display:none}
+.rtab{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 5px;border:1.5px solid var(--line-2);border-radius:999px;background:#fff;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.rtab img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.rtab:hover{border-color:var(--ink)}
+.rtab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.room__body{display:grid;gap:12px}
+.room__stage{position:relative;border-radius:18px;overflow:hidden;background:#DCDCD8}
+.room__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.room__track::-webkit-scrollbar{display:none}
+.rslide{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:1/1;overflow:hidden}
+/* 사진 비율이 달라도 잘리지 않게: 뒤에는 같은 사진을 흐리게 깔고, 앞에는 전체가 보이게 놓는다 */
+.rslide__bg{position:absolute;left:-10%;top:-10%;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(26px)}
+.rslide__img{position:relative;width:100%;height:100%;object-fit:contain}
+.room__space-on{position:absolute;left:14px;top:14px;padding:7px 14px;border-radius:999px;background:rgba(20,20,20,.88);color:#fff;font-size:14px;font-weight:800;pointer-events:none}
+.room__nav{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;height:40px;border-radius:999px;background:rgba(20,20,20,.88);color:#fff;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.room__nav button{width:40px;height:40px;border:0;background:none;color:#fff;font-size:22px;line-height:1;border-radius:50%}
+.room__nav button:hover{color:var(--accent)}
+.room__info{background:#fff;border-radius:18px;padding:20px}
+.room__space{font-size:25px;font-weight:900;letter-spacing:-.045em;line-height:1.25}
+.room__cap{margin-top:4px;font-size:15px;color:var(--muted)}
+.room__label{display:block;margin:20px 0 9px;font-size:13px;font-weight:900;color:var(--accent-d)}
+.room__item{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
+.room__thumb{display:block;width:76px;height:76px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--gray)}
+.room__thumb img{width:100%;height:100%;object-fit:cover}
+.room__name{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.35;margin-top:1px}
+.room__desc{font-size:13.5px;color:var(--muted);margin-top:2px}
+.add--main{grid-column:1/-1;height:50px;margin-top:4px;background:var(--ink);color:#fff;font-size:15.5px}
+.add--main:hover{background:#333}
+.add--main[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.room__list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.room__list button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.room__list img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:var(--gray)}
+.room__list span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.35}
+.room__list button:hover span{text-decoration:underline;text-underline-offset:2px}
+.room__all{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:16px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font-size:14.5px;font-weight:800}
+.room__all:hover{background:var(--ink);color:#fff}
+@media (min-width:720px){
+  .room__tabs{margin:18px -24px 0;padding:0 24px 16px}
+  .rslide{aspect-ratio:4/3}
+  .room__info{padding:26px}
+}
+@media (min-width:1080px){
+  .room{padding:80px 0 88px}
+  .room__tabs{margin:26px 0 0;padding:0 0 20px;overflow:visible;flex-wrap:wrap}
+  .rtab{height:50px;padding:0 20px 0 6px;font-size:15.5px}
+  .rtab img{width:38px;height:38px}
+  .room__body{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+  .rslide{aspect-ratio:auto;height:640px}
+  .room__space-on{left:20px;top:20px;font-size:15px}
+  .room__nav{right:20px;bottom:20px}
+  .room__info{display:flex;flex-direction:column;padding:34px}
+  .room__space{font-size:36px}
+  .room__cap{font-size:16.5px;margin-top:8px}
+  .room__label{margin:28px 0 12px;font-size:14px}
+  .room__item{grid-template-columns:92px 1fr;gap:16px}
+  .room__thumb{width:92px;height:92px}
+  .room__name{font-size:19px}
+  .room__desc{font-size:14.5px}
+  .add--main{height:54px;font-size:16.5px;margin-top:8px}
+  .room__more{margin-top:auto}
+  .room__list{gap:10px}
+  .room__list span{font-size:13px}
+  .room__all{height:48px;font-size:15px}
 }
 
 @media (prefers-reduced-motion:reduce){

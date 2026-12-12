@@ -1,4 +1,4 @@
-// 자이언트플라워 v4 — 연락처는 여기만 채우면 모든 버튼에 들어간다.
+// 자이언트플라워 v5 — 연락처는 여기만 채우면 모든 버튼에 들어간다.
 // 비어 있으면 버튼이 흐리게 보이고, 누르면 '준비 중' 안내만 나온다.
 const CONTACT = {
   phone: '',      // 예: '010-1234-5678' (전화·문자 둘 다 이 번호)
@@ -68,7 +68,7 @@ const CONTACT = {
       `<button class="pcard__photo" type="button" data-view="${p.no}" aria-label="${esc(p.name)} 크게 보기"><img src="${IMG + p.img}" alt="" loading="lazy" width="${p.w}" height="${p.h}"${pos(p.img)}>` +
         `<span class="kind">${esc(p.kind)}</span>${flag && p.rec ? '<span class="flag">추천</span>' : ''}</button>` +
       `<div class="pcard__body"><span class="pno">${p.no}</span><strong class="pcard__name">${esc(p.name)}</strong><p class="pcard__desc">${esc(p.desc)}</p><p class="ptags">${esc(tagsOf(p))}</p></div>` +
-      `<button class="add" type="button" data-add="${p.no}" aria-pressed="false"><span class="add__t">견적 담기</span><span class="sr-only"> ${esc(p.name)}</span></button>` +
+      `<button class="add" type="button" data-add="${p.no}" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> ${esc(p.name)}</span></button>` +
       `</li>`;
   }
 
@@ -78,7 +78,7 @@ const CONTACT = {
       `<div class="tblock__band"><div class="wrap tblock__head">` +
         `<h2 class="tblock__title" id="${o.id}-t">${esc(o.title)}</h2>` +
         `<div><p class="tblock__desc">${esc(o.desc)}</p><p class="tblock__tags">${o.tags.map((t) => '#' + esc(t)).join(' ')}</p></div>` +
-        `<button class="tblock__more" type="button" data-filter="${o.filter}">전체 보기 ${o.total}</button>` +
+        `<button class="tblock__more" type="button" data-filter="${o.filter}">전체 보기 (${o.total}개)</button>` +
       `</div></div>` +
       `<div class="wrap"><ul class="row ${o.rowCls}">${o.items.map((p) => card(p, false)).join('')}</ul></div>` +
     `</section>`;
@@ -122,20 +122,80 @@ const CONTACT = {
     let idx = 0;
     let timer = null;
     const go = (i) => { idx = (i + n) % n; track.scrollTo({ left: idx * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
-    let raf = 0;
     track.addEventListener('scroll', () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        idx = Math.round(track.scrollLeft / track.clientWidth);
-        pos.textContent = `${idx + 1} / ${n}`;
-      });
-    });
+      idx = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+      pos.textContent = `${idx + 1} / ${n}`;
+    }, { passive: true });
     const stop = () => { clearInterval(timer); timer = null; };
     $('#heroPrev').addEventListener('click', () => { stop(); go(idx - 1); });
     $('#heroNext').addEventListener('click', () => { stop(); go(idx + 1); });
     ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchstart'].forEach((ev) => $('.hero').addEventListener(ev, stop, { passive: true }));
     // 손대기 전까지만 6초마다 넘어간다 (움직임 줄이기 설정이면 안 넘어간다)
     if (!reduce) timer = setInterval(() => { if (!document.hidden && !$('dialog[open]')) go(idx + 1); }, 6000);
+  })();
+
+  // ---------- 온라인 쇼룸: 공간별 큰 사진 ----------
+  const SCENES = (window.SCENES || []).filter((sc) => byNo[sc.no]);
+  let renderRoom = () => {};
+  (function showroom() {
+    const sec = $('#showroom');
+    if (!SCENES.length) { sec.hidden = true; return; }
+    const track = $('#roomTrack');
+    const tabs = $('#roomTabs');
+    const info = $('#roomInfo');
+    const n = SCENES.length;
+    let idx = 0;
+    track.innerHTML = SCENES.map((sc, i) => {
+      const p = byNo[sc.no];
+      return `<figure class="rslide" aria-roledescription="slide" aria-label="${i + 1} / ${n} ${esc(sc.space)}">` +
+        `<img class="rslide__bg" src="${IMG + p.img}" alt="" aria-hidden="true" loading="lazy">` +
+        `<img class="rslide__img" src="${IMG + p.img}" alt="${esc(sc.space)}: ${esc(sc.cap)}" width="${p.w}" height="${p.h}"${i ? ' loading="lazy"' : ''}></figure>`;
+    }).join('');
+    tabs.innerHTML = SCENES.map((sc, i) => {
+      const p = byNo[sc.no];
+      return `<button class="rtab" type="button" data-room="${i}" aria-pressed="${i === 0}"><img src="${IMG + p.img}" alt="" width="38" height="38" loading="lazy"${pos(p.img)}>${esc(sc.space)}</button>`;
+    }).join('');
+
+    // 같은 용도의 다른 꽃 4개. 공간마다 시작 위치를 달리해 매번 같은 꽃만 나오지 않게 한다.
+    function others(sc, i) {
+      const pool = P.filter((p) => p.no !== sc.no && (p.use || []).includes(sc.theme));
+      const start = pool.length ? (i * 3) % pool.length : 0;
+      return pool.slice(start).concat(pool.slice(0, start)).slice(0, 4);
+    }
+    renderRoom = function () {
+      const sc = SCENES[idx];
+      const p = byNo[sc.no];
+      const on = has(p.no);
+      $('#roomPos').textContent = `${idx + 1} / ${n}`;
+      $('#roomOn').textContent = sc.space;
+      $$('.rtab', tabs).forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+      info.innerHTML =
+        `<p class="room__space">${esc(sc.space)}</p><p class="room__cap">${esc(sc.cap)}</p>` +
+        `<span class="room__label">이 사진 속 꽃</span>` +
+        `<div class="room__item">` +
+          `<button class="room__thumb" type="button" data-view="${p.no}" aria-label="${esc(p.name)} 크게 보기"><img src="${IMG + p.img}" alt="" width="92" height="92"${pos(p.img)}></button>` +
+          `<div><span class="pno">${p.no} · ${esc(p.kind)}</span><strong class="room__name">${esc(p.name)}</strong><p class="room__desc">${esc(p.desc)}</p></div>` +
+          `<button class="add add--main" type="button" data-add="${p.no}" aria-pressed="${on}"><span class="add__t">${on ? '담았어요 ✓' : '견적함에 담기'}</span><span class="sr-only"> ${esc(p.name)}</span></button>` +
+        `</div>` +
+        `<div class="room__more"><span class="room__label">이 공간에 어울리는 다른 꽃</span>` +
+          `<ul class="room__list">${others(sc, idx).map((o) => `<li><button type="button" data-view="${o.no}"><img src="${IMG + o.img}" alt="" width="120" height="120" loading="lazy"${pos(o.img)}><span>${esc(o.name)}</span></button></li>`).join('')}</ul>` +
+          `<button class="room__all" type="button" data-filter="${sc.theme}">${esc(themeName[sc.theme])} 꽃 전체 보기 (${count(sc.theme)}개)</button></div>`;
+    };
+
+    const go = (i) => { const k = (i + n) % n; track.scrollTo({ left: k * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
+    track.addEventListener('scroll', () => {
+      const k = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+      if (k !== idx) { idx = k; renderRoom(); }
+    }, { passive: true });
+    $('#roomPrev').addEventListener('click', () => go(idx - 1));
+    $('#roomNext').addEventListener('click', () => go(idx + 1));
+    tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-room]'); if (b) go(Number(b.dataset.room)); });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    // 창 크기가 바뀌면 지금 보던 공간에 다시 맞춘다
+    addEventListener('resize', () => { track.scrollLeft = idx * track.clientWidth; });
   })();
 
   // ---------- 견적함 ----------
@@ -162,7 +222,7 @@ const CONTACT = {
     $$('[data-add]').forEach((b) => {
       const on = has(b.dataset.add);
       b.setAttribute('aria-pressed', String(on));
-      b.querySelector('.add__t').textContent = on ? '담았어요 ✓' : '견적 담기';
+      b.querySelector('.add__t').textContent = on ? '담았어요 ✓' : '견적함에 담기';
     });
     $('#bN').textContent = k ? k + '개' : '';
     $('#bEmpty').hidden = k > 0;
@@ -201,14 +261,14 @@ const CONTACT = {
       L.push('■ 고른 꽃');
       basket.forEach((i) => { const p = byNo[i.no]; L.push(`- ${p.no} ${p.name} × ${i.qty}`); });
     } else {
-      L.push('■ 고른 꽃: 아직 못 골랐어요(추천 부탁드려요)');
+      L.push('■ 고른 꽃: 아직 못 골랐어요. 추천해 주세요');
     }
     L.push('■ 원하는 것: ' + f.want.join(', '));
     L.push('■ 놓을 곳: ' + f.place);
     L.push('■ 날짜: ' + f.date);
     L.push('■ 원하는 높이: ' + f.height);
-    if (f.memo) L.push('■ 더 할 말: ' + f.memo);
-    L.push('※ 놓을 자리 사진도 같이 보낼게요.');
+    if (f.memo) L.push('■ 전할 말: ' + f.memo);
+    L.push('※ 놓을 곳 사진도 같이 보낼게요.');
     return L.join('\n');
   }
   function updateText() { $('#bText').textContent = message(); }
@@ -246,7 +306,7 @@ const CONTACT = {
     }
     b.addEventListener('click', (e) => {
       const href = sendTo[k]();
-      if (!href) { e.preventDefault(); show('연락처를 준비하고 있어요. 「내용 복사」로 복사해 두세요.'); return; }
+      if (!href) { e.preventDefault(); show('연락처를 준비하고 있어요. 「내용 복사」를 눌러 두세요.'); return; }
       if (k === 'kakao') {
         e.preventDefault();
         copyText(message());
@@ -312,7 +372,7 @@ const CONTACT = {
     const on = has(vNo);
     const b = $('#vAdd');
     b.setAttribute('aria-pressed', String(on));
-    b.textContent = on ? '견적함에 담았어요 ✓' : '견적함에 담기';
+    b.textContent = on ? '담았어요 ✓' : '견적함에 담기';
   }
   $('#vAdd').addEventListener('click', () => toggle(vNo));
   viewer.addEventListener('close', () => { if (vOpener && !drawer.open) vOpener.focus(); vOpener = null; });
@@ -370,5 +430,6 @@ const CONTACT = {
     if (a.dataset.contact === 'sms') a.addEventListener('click', () => { a.href = targets.sms().href; });
   });
 
+  renderRoom();
   sync();
 })();
