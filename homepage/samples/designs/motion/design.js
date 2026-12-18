@@ -31,7 +31,7 @@ DESIGN({
       '<header class="mo-top"><div class="mo-wrap mo-top-in">' +
         '<a class="mo-logo" href="#top">' + e(shop.name) + "</a>" +
         '<nav class="mo-nav" aria-label="메뉴"><a href="#items">' + e(L.items) + "</a>" +
-          ((shop.sets || []).length ? '<a href="#sets">세트</a>' : "") + ((shop.steps || []).length ? '<a href="#how">' + e(L.howTitle) + "</a>" : "") +
+          ((shop.sets || []).length ? '<a href="#sets">세트</a>' : "") + (shop.priceList ? '<a href="#menu">' + e(shop.priceList.title || "가격표") + "</a>" : "") + ((shop.steps || []).length ? '<a href="#how">' + e(L.howTitle) + "</a>" : "") +
           ((shop.faq || []).length ? '<a href="#faq">자주 묻는 질문</a>' : "") + '<a href="#contact">연락처</a></nav>' +
         '<a class="mo-call" href="' + e(tel) + '">전화</a>' +
         '<button type="button" class="mo-cart" data-open-basket>' + e(o.basket || "담은 목록") + ' <b data-count>0</b></button>' +
@@ -107,6 +107,14 @@ DESIGN({
         tabs + '<ul class="mo-grid">' + cards + "</ul>" +
       "</div></section>";
 
+    /* ── 가격표(사진 없는 메뉴까지, 가게 파일 priceList 가 있을 때만) ── */
+    var pl = shop.priceList;
+    var menu = pl && (pl.groups || []).length ?
+      '<section class="mo-menu" id="menu"><div class="mo-wrap"><div class="mo-head"><h2>' + e(pl.title || "가격표") + "</h2>" + (pl.note ? "<p>" + e(pl.note) + "</p>" : "") + "</div>" +
+      '<div class="mo-menu-cols">' + pl.groups.map(function (g, i) {
+        return '<div data-reveal style="--d:' + i * 90 + 'ms"><h3>' + e(g.name) + "</h3><dl>" + (g.rows || []).map(function (r) { return "<div><dt>" + e(r[0]) + "</dt><dd>" + e(r[1]) + "</dd></div>"; }).join("") + "</dl></div>";
+      }).join("") + "</div></div></section>" : "";
+
     /* ── 세트(기획전) ── */
     var sets = (shop.sets || []).length ?
       '<section class="mo-sets" id="sets"><div class="mo-wrap">' +
@@ -151,7 +159,7 @@ DESIGN({
           '<div><h3>바로 연락</h3><a class="mo-btn mo-btn-point" href="' + e(tel) + '">전화 ' + e(c.phone || "") + "</a>" +
           '<button type="button" class="mo-btn mo-btn-ghost" data-open-basket>' + e(o.send || "문의하기") + "</button></div>" +
         "</div>" +
-        '<p class="mo-foot-note">' + e(shop.name) + (shop.sample ? " · 이 화면은 뮤즈태그가 만든 샘플이에요. 가게 이름·가격·연락처는 모두 꾸민 것이고, 사진은 Pexels 무료 사진이에요." : "") + "</p>" +
+        '<p class="mo-foot-note">' + e(shop.name) + (shop.sample ? " · 이 화면은 뮤즈태그가 만든 샘플이에요. 가게 이름·가격·연락처는 모두 지어낸 것이고, 사진은 Pexels 무료 사진이에요." : "") + "</p>" +
       "</div></footer>";
 
     /* ── 아래 고정 띠 + 견적함 ── */
@@ -161,7 +169,7 @@ DESIGN({
       '<button type="button" class="mo-bar-send" data-open-basket>' + e(o.send || "문의하기") + "</button></div>";
     var fields = (o.ask || []).map(function (f, i) {
       var id = "mo-f" + i, lab = '<label for="' + id + '">' + e(f.label) + "</label>";
-      if (f.type === "select") return "<div>" + lab + '<select id="' + id + '" data-field="' + e(f.label) + '"><option value="">고르기</option>' + (f.options || []).map(function (x) { return "<option>" + e(x) + "</option>"; }).join("") + "</select></div>";
+      if (f.type === "select") return "<div>" + lab + '<select id="' + id + '" data-field="' + e(f.label) + '"><option value="">선택해 주세요</option>' + (f.options || []).map(function (x) { return "<option>" + e(x) + "</option>"; }).join("") + "</select></div>";
       if (f.type === "textarea") return '<div class="wide">' + lab + '<textarea id="' + id + '" rows="2" data-field="' + e(f.label) + '" placeholder="' + e(f.hint || "") + '"></textarea></div>';
       return "<div>" + lab + '<input id="' + id + '" type="' + (f.type === "date" ? "date" : "text") + '" data-field="' + e(f.label) + '" placeholder="' + e(f.hint || "") + '"></div>';
     }).join("");
@@ -169,13 +177,13 @@ DESIGN({
       '<div class="mo-drawer" hidden><div class="mo-drawer-bg" data-close></div>' +
       '<div class="mo-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="mo-dh">' +
         '<div class="mo-drawer-head"><h2 id="mo-dh">' + e(o.basket || "담은 목록") + ' <b data-count>0</b></h2><button type="button" class="mo-x" data-close aria-label="닫기">✕</button></div>' +
-        '<ul class="mo-dlist"></ul><p class="mo-dempty">아직 담은 것이 없어요. 마음에 드는 ' + e(L.items) + '의 「+ 담기」를 눌러 주세요.</p>' +
+        '<ul class="mo-dlist"></ul><p class="mo-dempty">아직 담은 것이 없어요. 마음에 드는 것에서 「+ 담기」를 눌러 주세요.</p>' +
         '<form class="mo-form" autocomplete="off" onsubmit="return false">' + fields + "</form>" +
-        '<details class="mo-preview"><summary>보낼 문구 미리 보기</summary><pre></pre></details>' +
-        '<div class="mo-dbtns"><button type="button" class="mo-btn mo-btn-line" data-copy>문구 복사</button><button type="button" class="mo-btn mo-btn-point" data-send>' + e(o.send || "보내기") + "</button></div>" +
+        '<details class="mo-preview"><summary>카톡으로 보낼 내용 미리 보기</summary><pre></pre></details>' +
+        '<div class="mo-dbtns"><button type="button" class="mo-btn mo-btn-line" data-copy>내용 복사</button><button type="button" class="mo-btn mo-btn-point" data-send>' + e(o.send || "보내기") + "</button></div>" +
       "</div></div>";
 
-    root.innerHTML = '<div class="mo-page">' + head + "<main>" + hero + ticker + points + chips + featured + grid + sets + how + gallery + faq + "</main>" + foot + bar + drawer + "</div>";
+    root.innerHTML = '<div class="mo-page">' + head + "<main>" + hero + ticker + points + chips + featured + grid + menu + sets + how + gallery + faq + "</main>" + foot + bar + drawer + "</div>";
 
     /* ── 움직임·버튼 연결 ── */
     var $ = function (s, r) { return (r || root).querySelector(s); };
@@ -233,7 +241,7 @@ DESIGN({
       if ((id = b.getAttribute("data-inc"))) { basket.add(id); return; }
       if ((id = b.getAttribute("data-dec"))) { basket.set(id, basket.qty(id) - 1); return; }
       if ((id = b.getAttribute("data-del"))) { basket.remove(id); return; }
-      if (b.hasAttribute("data-copy")) { kit.copy(msg()).then(function (ok) { kit.toast(ok ? "문구를 복사했어요." : "복사하지 못했어요."); }); return; }
+      if (b.hasAttribute("data-copy")) { kit.copy(msg()).then(function (ok) { kit.toast(ok ? "내용을 복사했어요." : "복사하지 못했어요."); }); return; }
       if (b.hasAttribute("data-send")) {
         if (!basket.count()) { kit.toast("먼저 하나 이상 담아 주세요."); return; }
         kit.send(msg()); return;

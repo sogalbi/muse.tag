@@ -141,10 +141,10 @@
   function send(shop, text) {
     return copy(text).then(function (ok) {
       var c = shop.contact || {};
-      if (shop.sample) { toast(ok ? "샘플이라 실제로 보내지 않아요. 문구는 복사됐어요." : "샘플이라 실제로 보내지 않아요."); return; }
-      if (c.kakao) { toast("문구를 복사했어요. 카톡 창에 붙여 넣어 주세요."); setTimeout(function () { location.href = c.kakao; }, 700); }
+      if (shop.sample) { toast(ok ? "샘플이라 실제로 보내지 않아요. 내용은 복사됐어요." : "샘플이라 실제로 보내지 않아요."); return; }
+      if (c.kakao) { toast("내용을 복사했어요. 카톡 창에 붙여 넣어 주세요."); setTimeout(function () { location.href = c.kakao; }, 700); }
       else if (c.phone) { location.href = "sms:" + c.phone.replace(/[^0-9]/g, "") + "?body=" + encodeURIComponent(text); }
-      else toast(ok ? "문구를 복사했어요." : "복사하지 못했어요. 길게 눌러 복사해 주세요.");
+      else toast(ok ? "내용을 복사했어요." : "복사하지 못했어요. 길게 눌러 복사해 주세요.");
     });
   }
 
@@ -177,6 +177,89 @@
     window.addEventListener("scroll", function () { if (!pending) { pending = true; requestAnimationFrame(tick); } }, { passive: true });
     window.addEventListener("resize", tick);
     tick();
+  }
+
+  /* 담은 목록 서랍(모든 디자인이 같이 씀). 디자인은 버튼에 아래 표시만 붙이면 됩니다.
+     data-add="품목id" data-label="버튼 글씨"  → 담기(이미 담았으면 서랍 열기)
+     data-open-basket                         → 서랍 열기
+     data-count                               → 담은 개수가 들어감
+     담은 것이 있으면 root 에 class "has-basket" 이 붙어요. 모양은 core.css 의 .sf-dr… */
+  function orderPanel(shop, kit, root, opt) {
+    opt = opt || {};
+    var o = shop.order || {}, e = esc, basket = kit.basket;
+    var DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+    var img = function (src) { return src ? '<img src="' + e(src) + '" alt="" decoding="async">' : ""; };
+    var fields = (o.ask || []).map(function (f, i) {
+      var id = "sf-f" + i, lab = '<label for="' + id + '">' + e(f.label) + "</label>";
+      if (f.type === "select") return "<div>" + lab + '<select id="' + id + '" data-field="' + e(f.label) + '"><option value="">선택해 주세요</option>' + (f.options || []).map(function (x) { return "<option>" + e(x) + "</option>"; }).join("") + "</select></div>";
+      if (f.type === "textarea") return '<div class="wide">' + lab + '<textarea id="' + id + '" rows="2" data-field="' + e(f.label) + '" placeholder="' + e(f.hint || "") + '"></textarea></div>';
+      return "<div>" + lab + '<input id="' + id + '" type="' + (f.type === "date" ? "date" : "text") + '" data-field="' + e(f.label) + '" placeholder="' + e(f.hint || "") + '"></div>';
+    }).join("");
+    var wrap = document.createElement("div");
+    wrap.className = "sf-dr";
+    wrap.hidden = true;
+    wrap.innerHTML = '<div class="sf-dr-bg" data-close></div>' +
+      '<div class="sf-dr-panel" role="dialog" aria-modal="true" aria-labelledby="sf-dh">' +
+        '<div class="sf-dr-head"><h2 id="sf-dh">' + e(o.basket || "담은 목록") + ' <b data-count>0</b></h2><button type="button" class="sf-dr-x" data-close aria-label="닫기">✕</button></div>' +
+        '<ul class="sf-dr-list"></ul><p class="sf-dr-empty">아직 담은 것이 없어요. 마음에 드는 것에서 「담기」를 눌러 주세요.</p>' +
+        '<form class="sf-dr-form" autocomplete="off" onsubmit="return false">' + fields + "</form>" +
+        '<details class="sf-dr-pre"><summary>카톡으로 보낼 내용 미리 보기</summary><pre></pre></details>' +
+        '<div class="sf-dr-btns"><button type="button" class="sf-dr-line" data-copy>내용 복사</button><button type="button" class="sf-dr-send" data-send>' + e(o.send || "보내기") + "</button></div>" +
+      "</div>";
+    root.appendChild(wrap);
+    var $$ = function (s) { return [].slice.call(root.querySelectorAll(s)); };
+    var list = wrap.querySelector(".sf-dr-list"), pre = wrap.querySelector("pre");
+
+    function nice(f) {
+      var v = f.value.trim(), m = f.type === "date" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+      if (!m) return v;
+      return +m[1] + "년 " + +m[2] + "월 " + +m[3] + "일 (" + DAYS[new Date(+m[1], m[2] - 1, +m[3]).getDay()] + ")";
+    }
+    function msg() { return basket.message([].slice.call(wrap.querySelectorAll("[data-field]")).map(function (f) { return [f.getAttribute("data-field"), nice(f)]; })); }
+    function paint() {
+      var n = basket.count();
+      $$("[data-count]").forEach(function (b) { b.textContent = n; });
+      root.classList.toggle("has-basket", n > 0);
+      $$("[data-add]").forEach(function (b) {
+        var q = basket.qty(b.getAttribute("data-add"));
+        b.classList.toggle("on", q > 0);
+        b.textContent = q > 0 ? "✓ " + (o.added || "담았어요") + (q > 1 ? " " + q : "") : b.getAttribute("data-label");
+      });
+      var l = basket.list();
+      list.innerHTML = l.map(function (x) {
+        var it = x.item;
+        return '<li><span class="sf-dr-pic">' + img(it.img) + "</span><div><b>" + e(it.name) + "</b><small>" + e(it.size || (it.list || []).join(" · ")) + "</small><small>" + e(it.price) + "</small></div>" +
+          '<div class="sf-dr-qty"><button type="button" data-dec="' + e(it.id) + '" aria-label="하나 빼기">−</button><span>' + x.qty + '</span><button type="button" data-inc="' + e(it.id) + '" aria-label="하나 더">+</button></div>' +
+          '<button type="button" class="sf-dr-del" data-del="' + e(it.id) + '" aria-label="빼기">✕</button></li>';
+      }).join("");
+      wrap.querySelector(".sf-dr-empty").hidden = l.length > 0;
+      pre.textContent = msg();
+    }
+    function open() { wrap.hidden = false; document.documentElement.classList.add("sf-lock"); void wrap.offsetWidth; wrap.classList.add("on"); }
+    function close() { wrap.classList.remove("on"); document.documentElement.classList.remove("sf-lock"); setTimeout(function () { wrap.hidden = true; }, 260); }
+
+    root.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("button, a, [data-close]");
+      if (!b || !root.contains(b)) return;
+      var id;
+      if ((id = b.getAttribute("data-add"))) {
+        if (basket.has(id)) { open(); return; }
+        basket.add(id);
+        toast("「" + (kit.item(id) || {}).name + "」 담았어요");
+        return;
+      }
+      if (b.hasAttribute("data-open-basket")) { open(); return; }
+      if (b.hasAttribute("data-close")) { close(); return; }
+      if ((id = b.getAttribute("data-inc"))) { basket.add(id); return; }
+      if ((id = b.getAttribute("data-dec"))) { basket.set(id, basket.qty(id) - 1); return; }
+      if ((id = b.getAttribute("data-del"))) { basket.remove(id); return; }
+      if (b.hasAttribute("data-copy")) { copy(msg()).then(function (ok) { toast(ok ? "내용을 복사했어요." : "복사하지 못했어요."); }); return; }
+      if (b.hasAttribute("data-send")) { if (!basket.count()) { toast("먼저 하나 이상 담아 주세요."); return; } kit.send(msg()); }
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !wrap.hidden) close(); });
+    wrap.querySelector("form").addEventListener("input", function () { pre.textContent = msg(); });
+    basket.on(paint);
+    return { open: open, close: close };
   }
 
   /* 샘플 띠 */
@@ -222,6 +305,7 @@
       item: function (id) { return (shop.items || []).filter(function (x) { return x.id === id; })[0] || (shop.sets || []).filter(function (x) { return x.id === id; })[0]; },
       tel: function () { var p = (shop.contact || {}).phone || ""; return "tel:" + p.replace(/[^0-9+]/g, ""); }
     };
+    kit.order = function (root, opt) { return orderPanel(shop, kit, root, opt); };
     app.className = "";
     app.innerHTML = "";
     design.render(shop, app, kit);

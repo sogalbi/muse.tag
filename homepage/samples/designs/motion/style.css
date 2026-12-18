@@ -300,3 +300,13 @@ html.mo-lock{overflow:hidden}
   .mo-gal-row{overflow-x:auto}
   [data-reveal]{opacity:1;transform:none;transition:none}
 }
+
+/* 가격표(priceList) */
+.mo-menu{padding:64px 0;background:#fff}
+.mo-menu-cols{display:grid;gap:24px}
+.mo-menu h3{font-size:18px;font-weight:900;padding-bottom:8px;border-bottom:3px solid var(--main);margin-bottom:4px}
+.mo-menu dl{margin:0}
+.mo-menu dl div{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mo-menu dt{font-weight:600}
+.mo-menu dd{margin:0 0 0 auto;font-weight:800;white-space:nowrap}
+@media (min-width:768px){.mo-menu-cols{grid-template-columns:repeat(3,1fr);gap:36px}}
