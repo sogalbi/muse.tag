@@ -1,4 +1,4 @@
-/* 자이언트플라워 v5 — 꽉 찬 쇼핑몰형(참고: 꾸까) + 온라인 쇼룸(공간별 큰 사진). 검정 + 양귀비 주황 + 색 띠, 굵은 글씨. */
+/* 자이언트플라워 v6 — 꽉 찬 쇼핑몰형(참고: 꾸까) + 온라인 쇼룸 + 첫 화면은 큰 글자와 꽃 여섯 송이(참고: header.design CandyPop). 검정 + 양귀비 주황 + 색 띠, 굵은 글씨. */
 :root{
   --ink:#141414; --char:#1B1B1B;
   --accent:#FF5B3A; --accent-d:#A8321A;
@@ -62,25 +62,52 @@ ul,ol{margin:0;padding:0;list-style:none}
 .gnb a{flex:none;padding:6px 0}
 .gnb a:hover{color:var(--accent-d)}
 
-/* 큰 배너 */
-.hero{position:relative}
-.hero__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.hero__track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:var(--bg);color:var(--fg);--bg:var(--cream);--fg:var(--ink)}
-.slide--blush{--bg:var(--blush)}
-.slide--black{--bg:var(--char);--fg:#fff}
-.slide__in{display:flex;flex-direction:column-reverse;height:100%}
-.slide__img{width:100%;aspect-ratio:5/4;object-fit:cover}
-.slide__text{flex:1;padding:22px 20px 72px}
-.slide__tag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800;margin-bottom:12px}
-.slide--black .slide__tag{background:var(--accent);color:var(--ink)}
-.slide__title{font-size:31px;font-weight:900;line-height:1.22;letter-spacing:-.045em}
-.slide__lead{margin-top:10px;font-size:15px;opacity:.82;max-width:26em}
-.slide .btn{margin-top:18px}
-.hero__ctl{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:flex-end;pointer-events:none}
-.hero__nav{pointer-events:auto;display:inline-flex;align-items:center;height:38px;border-radius:999px;background:rgba(20,20,20,.88);color:#fff;font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
-.hero__nav button{width:38px;height:38px;border:0;background:none;color:#fff;font-size:22px;line-height:1;border-radius:50%}
-.hero__nav button:hover{color:var(--accent)}
+/* 첫 화면: 큰 글자 + 꽃 여섯 송이 (꽃송이 사진은 assets/img/cut) */
+.hero{--hh:32vw;background:var(--accent);color:var(--ink);padding:18px 0 22px;overflow:hidden}
+.hero :focus-visible{outline-color:var(--ink)}
+.hero__in{display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:1440px;margin:0 auto;padding:0 14px;container-type:inline-size}
+.hero__tag{padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800}
+.hero__title{margin-top:10px;font-weight:900;letter-spacing:-.06em;line-height:1}
+.hero__title span{display:block;white-space:nowrap}
+.hero__t1{font-size:14.8vw;font-size:16cqw}
+.hero__t2{font-size:36vw;font-size:38.8cqw;line-height:.98}
+.hero__lead{margin-top:12px;font-size:15px;font-weight:600;line-height:1.5}
+.hero__lead span{display:block}
+.hero__btns{display:flex;gap:8px;align-self:stretch;margin-top:14px}
+.hero__btns .btn{flex:1;height:48px;padding:0 12px;font-size:15px}
+/* 꽃을 세운 판: 꽃송이는 판 위로 올라오고, 줄기는 판 아래에서 잘린다 */
+.hpanel{--rise:calc(var(--hh)*.56);position:relative;align-self:stretch;margin-top:14px}
+.hpanel::before{content:"";position:absolute;inset:var(--rise) 0 0;border:2px solid var(--ink);border-radius:22px;background:var(--blush)}
+.hpick{position:relative;display:flex;gap:10px;margin:0 2px 2px;padding:0 12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:12px;scrollbar-width:none}
+.hpick::-webkit-scrollbar{display:none}
+.hflower{flex:0 0 43%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;scroll-snap-align:start;padding-bottom:38px}
+.hflower__fig{position:relative;flex:none;height:calc(var(--hh)*var(--k,1));transform-origin:var(--sx) 100%;animation:hgrow .7s cubic-bezier(.2,.9,.25,1.15) both;animation-delay:calc(var(--i)*70ms + 80ms)}
+.hflower__head{position:relative;z-index:1;display:block;height:100%;padding:0;border:0;background:none;transform-origin:var(--sx) 100%;transition:transform .25s}
+.hflower__head:hover{transform:rotate(-4deg) scale(1.04)}
+.hflower__head img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 8px 10px rgba(20,20,20,.2))}
+.hflower__stem{position:absolute;z-index:0;left:var(--sx);top:58%;width:8px;height:340px;margin-left:-4px;border-radius:4px;background:linear-gradient(90deg,#1E5743,#3A8A6A 48%,#1E5743)}
+.hflower__card{position:relative;z-index:2;width:100%;max-width:214px;margin-top:-10px;padding:8px 9px 9px;border:2px solid var(--ink);border-radius:14px;background:#FFF9F0;box-shadow:0 4px 0 var(--ink)}
+.hflower__card .pno{font-size:11px}
+.hflower__name{display:block;font-size:14px;font-weight:800;line-height:1.3;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.add.add--hero{height:38px;margin-top:7px;border-radius:9px;background:var(--ink);color:#fff;font-size:13.5px}
+.add.add--hero:hover{background:#333}
+.add.add--hero[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+@keyframes hgrow{from{transform:translateY(46px) scale(.82);opacity:0}to{transform:none;opacity:1}}
+
+/* 기획전 배너 2장 */
+.promo{padding:20px 0 4px}
+.promo__in{display:grid;gap:12px}
+.pbanner{--bg:var(--blush);--fg:var(--ink);display:grid;grid-template-columns:1fr 40%;min-height:176px;border-radius:16px;overflow:hidden;background:var(--bg);color:var(--fg)}
+.pbanner--black{--bg:var(--char);--fg:#fff}
+.pbanner__text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:18px 8px 18px 18px}
+.pbanner__tag{padding:4px 11px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;margin-bottom:9px}
+.pbanner--black .pbanner__tag{background:var(--accent);color:var(--ink)}
+.pbanner__title{font-size:21px;font-weight:900;line-height:1.25;letter-spacing:-.045em}
+.pbanner__lead{margin-top:6px;font-size:13.5px;opacity:.82}
+.pbanner__go{margin-top:12px;font-size:14px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.pbanner:hover .pbanner__go{color:var(--accent-d)}
+.pbanner--black:hover .pbanner__go{color:var(--accent)}
+.pbanner img{width:100%;height:100%;object-fit:cover}
 
 /* 네 가지 서비스 한 줄 */
 .perks{border-bottom:1px solid var(--line)}
@@ -301,7 +328,15 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
 @media (min-width:720px){
   .wrap{padding:0 24px}
   .gnb__in{gap:30px}
-  .slide__img{aspect-ratio:16/9}
+  .hero{--hh:18vw;padding-top:22px}
+  .hero__in{padding:0 24px}
+  .hero__title{font-size:min(11vw,160px);font-size:11.5cqw;line-height:1.06}
+  .hero__title span{display:inline;font-size:inherit;line-height:inherit}
+  .hero__btns{align-self:flex-start}
+  .hero__btns .btn{flex:none;padding:0 22px}
+  .hpick{gap:12px}
+  .hflower{flex-basis:22.5%}
+  .promo__in{grid-template-columns:1fr 1fr;gap:16px}
   .perks__list{grid-template-columns:repeat(4,1fr)}
   .perks__list li:nth-child(n+3){border-top:0}
   .cuts__list{grid-template-columns:repeat(8,1fr)}
@@ -331,15 +366,29 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
   .basket-btn{height:46px;padding:0 20px;font-size:15.5px}
   .gnb__in{gap:40px;font-size:16.5px}
 
-  .slide{display:grid;grid-template-columns:minmax(24px,1fr) minmax(0,528px) minmax(0,672px) minmax(0,1fr)}
-  .slide__in{display:contents}
-  .slide__text{grid-column:2;grid-row:1;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 40px 56px 24px}
-  .slide__img{grid-column:3/5;grid-row:1;height:500px;max-width:880px;aspect-ratio:auto}
-  .slide__tag{font-size:14px;padding:6px 14px;margin-bottom:18px}
-  .slide__title{font-size:56px;line-height:1.16}
-  .slide__lead{font-size:17.5px;margin-top:16px}
-  .slide .btn{margin-top:28px;height:54px;padding:0 30px;font-size:16.5px}
-  .hero__ctl{bottom:30px;justify-content:flex-start}
+  .hero{--hh:min(13.2vw,192px);padding:26px 0 30px}
+  .hero__in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:16px}
+  .hero__tag{grid-area:1/1;font-size:14px;padding:7px 15px}
+  .hero__lead{grid-area:1/2;margin:0;font-size:17px}
+  .hero__lead span{display:inline}
+  .hero__btns{grid-area:1/3;margin:0}
+  .hero__btns .btn{height:50px;padding:0 26px;font-size:15.5px}
+  .hero__title{grid-area:2/1/3/-1;margin-top:16px}
+  .hpanel{grid-area:3/1/4/-1;margin-top:4px}
+  .hpick{display:grid;grid-template-columns:repeat(6,1fr);gap:0 14px;padding:0 22px;overflow:hidden}
+  .hflower{padding-bottom:46px}
+  .hflower__stem{width:10px;margin-left:-5px}
+  .hflower__card{padding:10px 12px 12px}
+  .hflower__card .pno{font-size:12px}
+  .hflower__name{font-size:15.5px}
+  .add.add--hero{height:42px;font-size:14.5px}
+  .promo{padding:36px 0 8px}
+  .pbanner{grid-template-columns:1fr 46%;min-height:270px}
+  .pbanner__text{padding:28px 12px 28px 36px}
+  .pbanner__tag{font-size:13.5px;padding:6px 14px;margin-bottom:14px}
+  .pbanner__title{font-size:31px;line-height:1.2}
+  .pbanner__lead{font-size:15.5px;margin-top:10px}
+  .pbanner__go{font-size:15.5px;margin-top:18px}
 
   .perks__list li{padding:20px 0;gap:12px}
   .perks svg{width:30px;height:30px}
@@ -463,4 +512,5 @@ dialog::backdrop{background:rgba(10,10,10,.6)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none !important}
+  .hflower__fig{animation:none}
 }

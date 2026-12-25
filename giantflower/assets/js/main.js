@@ -113,27 +113,6 @@ const CONTACT = {
   }
   setFilter('all', false);
 
-  // ---------- 큰 배너 넘기기 ----------
-  (function slider() {
-    const track = $('#heroTrack');
-    const slides = $$('.slide', track);
-    const pos = $('#heroPos');
-    const n = slides.length;
-    let idx = 0;
-    let timer = null;
-    const go = (i) => { idx = (i + n) % n; track.scrollTo({ left: idx * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); };
-    track.addEventListener('scroll', () => {
-      idx = Math.min(n - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
-      pos.textContent = `${idx + 1} / ${n}`;
-    }, { passive: true });
-    const stop = () => { clearInterval(timer); timer = null; };
-    $('#heroPrev').addEventListener('click', () => { stop(); go(idx - 1); });
-    $('#heroNext').addEventListener('click', () => { stop(); go(idx + 1); });
-    ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchstart'].forEach((ev) => $('.hero').addEventListener(ev, stop, { passive: true }));
-    // 손대기 전까지만 6초마다 넘어간다 (움직임 줄이기 설정이면 안 넘어간다)
-    if (!reduce) timer = setInterval(() => { if (!document.hidden && !$('dialog[open]')) go(idx + 1); }, 6000);
-  })();
-
   // ---------- 온라인 쇼룸: 공간별 큰 사진 ----------
   const SCENES = (window.SCENES || []).filter((sc) => byNo[sc.no]);
   let renderRoom = () => {};

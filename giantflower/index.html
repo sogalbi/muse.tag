@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=db95be8017">
+<link rel="stylesheet" href="assets/css/style.css?v=a34935e482">
 </head>
 <body>
 <a class="skip" href="#shop">상품으로 건너뛰기</a>
@@ -49,48 +49,86 @@
 </nav>
 
 <main>
-  <!-- 큰 배너 -->
-  <section class="hero" aria-roledescription="carousel" aria-label="큰 배너">
-    <div class="hero__track" id="heroTrack" tabindex="0">
-      <article class="slide slide--cream" aria-roledescription="slide" aria-label="1 / 3">
-        <div class="slide__in">
-          <div class="slide__text">
-            <p class="slide__tag">큰 꽃 판매 · 렌탈</p>
-            <h1 class="slide__title">한 송이만 세워도<br>포토존</h1>
-            <p class="slide__lead">웨딩홀, 팝업스토어, 쇼윈도에 세우는 자이언트 플라워.<br>사거나 빌리세요.</p>
-            <a class="btn btn--black" href="#showroom">쇼룸 둘러보기</a>
+  <!-- 첫 화면: 큰 글자 + 꽃 여섯 송이. 꽃송이 사진(assets/img/cut)은 _reference/tools/cutout.py 로 만든다.
+       꽃을 바꾸려면 아래 li 의 사진·번호·이름을 같이 바꾼다(이름은 assets/js/products.js 와 같게). -->
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="hero__in">
+      <p class="hero__tag">큰 꽃 판매 · 렌탈</p>
+      <h1 class="hero__title" id="hero-t"><span class="hero__t1">한 송이만 세워도</span> <span class="hero__t2">포토존</span></h1>
+      <p class="hero__lead">웨딩홀, 팝업스토어, 쇼윈도에 세우는 자이언트 플라워. <span>사거나 빌리세요.</span></p>
+      <div class="hero__btns">
+        <a class="btn btn--black" href="#showroom">쇼룸 둘러보기</a>
+        <a class="btn btn--line" href="#shop">전체 상품 보기</a>
+      </div>
+      <div class="hpanel">
+      <ul class="hpick" aria-label="먼저 보는 꽃 여섯 송이">
+        <li class="hflower" style="--i:0;--sx:51.4%">
+          <div class="hflower__fig">
+            <button class="hflower__head" type="button" data-view="GF-032" aria-label="옐로 대형 장미 크게 보기"><img src="assets/img/cut/yellow-rose.webp" alt="" width="640" height="571" fetchpriority="high"></button>
+            <span class="hflower__stem" aria-hidden="true"></span>
           </div>
-          <img class="slide__img" src="assets/img/p/blush-arch.jpg" alt="금색 아치에 건 연핑크 주름꽃" width="1200" height="1200" fetchpriority="high">
-        </div>
-      </article>
-      <article class="slide slide--blush" aria-roledescription="slide" aria-label="2 / 3">
-        <div class="slide__in">
-          <div class="slide__text">
-            <p class="slide__tag">웨딩</p>
-            <h2 class="slide__title">웨딩 아치에 얹는<br>오간자 꽃</h2>
-            <p class="slide__lead">오간자(비치는 얇은 천)로 만든 꽃이에요. 버진로드 양옆과 포토월에도 세워요.</p>
-            <a class="btn btn--black" href="#t-wedding">웨딩 꽃 보기</a>
+          <div class="hflower__card">
+            <span class="pno">GF-032</span>
+            <strong class="hflower__name">옐로 대형 장미</strong>
+            <button class="add add--hero" type="button" data-add="GF-032" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> 옐로 대형 장미</span></button>
           </div>
-          <img class="slide__img" src="assets/img/p/organza-arch.jpg" alt="야외 웨딩 아치에 얹은 큰 핑크 오간자 꽃" width="800" height="800" loading="lazy">
-        </div>
-      </article>
-      <article class="slide slide--black" aria-roledescription="slide" aria-label="3 / 3">
-        <div class="slide__in">
-          <div class="slide__text">
-            <p class="slide__tag">팝업 · 쇼윈도</p>
-            <h2 class="slide__title">쇼윈도를 채우는<br>색색의 큰 꽃</h2>
-            <p class="slide__lead">매장 입구와 로비, 진열장 안에 세워요.</p>
-            <a class="btn btn--accent" href="#t-popup">팝업·쇼윈도 꽃 보기</a>
+        </li>
+        <li class="hflower" style="--i:1;--sx:59.4%">
+          <div class="hflower__fig">
+            <button class="hflower__head" type="button" data-view="GF-003" aria-label="활짝 핀 핑크 꽃 크게 보기"><img src="assets/img/cut/pink-wide.webp" alt="" width="640" height="578" fetchpriority="high"></button>
+            <span class="hflower__stem" aria-hidden="true"></span>
           </div>
-          <img class="slide__img" src="assets/img/p/organza-window.jpg" alt="유리 진열장 안에 세운 색색의 큰 오간자 꽃" width="1200" height="1200" loading="lazy">
-        </div>
-      </article>
-    </div>
-    <div class="wrap hero__ctl">
-      <div class="hero__nav">
-        <button type="button" id="heroPrev" aria-label="이전 배너">‹</button>
-        <span id="heroPos" aria-live="polite">1 / 3</span>
-        <button type="button" id="heroNext" aria-label="다음 배너">›</button>
+          <div class="hflower__card">
+            <span class="pno">GF-003</span>
+            <strong class="hflower__name">활짝 핀 핑크 꽃</strong>
+            <button class="add add--hero" type="button" data-add="GF-003" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> 활짝 핀 핑크 꽃</span></button>
+          </div>
+        </li>
+        <li class="hflower" style="--i:2;--sx:55.8%;--k:1.06">
+          <div class="hflower__fig">
+            <button class="hflower__head" type="button" data-view="GF-023" aria-label="아이보리 웨딩꽃 크게 보기"><img src="assets/img/cut/ivory-wedding.webp" alt="" width="640" height="618"></button>
+            <span class="hflower__stem" aria-hidden="true"></span>
+          </div>
+          <div class="hflower__card">
+            <span class="pno">GF-023</span>
+            <strong class="hflower__name">아이보리 웨딩꽃</strong>
+            <button class="add add--hero" type="button" data-add="GF-023" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> 아이보리 웨딩꽃</span></button>
+          </div>
+        </li>
+        <li class="hflower" style="--i:3;--sx:57.1%;--k:1.2">
+          <div class="hflower__fig">
+            <button class="hflower__head" type="button" data-view="GF-011" aria-label="레드 대형 꽃 크게 보기"><img src="assets/img/cut/red-single.webp" alt="" width="483" height="640"></button>
+            <span class="hflower__stem" aria-hidden="true"></span>
+          </div>
+          <div class="hflower__card">
+            <span class="pno">GF-011</span>
+            <strong class="hflower__name">레드 대형 꽃</strong>
+            <button class="add add--hero" type="button" data-add="GF-011" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> 레드 대형 꽃</span></button>
+          </div>
+        </li>
+        <li class="hflower" style="--i:4;--sx:64.9%">
+          <div class="hflower__fig">
+            <button class="hflower__head" type="button" data-view="GF-021" aria-label="핑크·블루 작약 크게 보기"><img src="assets/img/cut/blue-peony.webp" alt="" width="413" height="382"></button>
+            <span class="hflower__stem" aria-hidden="true"></span>
+          </div>
+          <div class="hflower__card">
+            <span class="pno">GF-021</span>
+            <strong class="hflower__name">핑크·블루 작약</strong>
+            <button class="add add--hero" type="button" data-add="GF-021" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> 핑크·블루 작약</span></button>
+          </div>
+        </li>
+        <li class="hflower" style="--i:5;--sx:47.2%">
+          <div class="hflower__fig">
+            <button class="hflower__head" type="button" data-view="GF-028" aria-label="LED 동백 크게 보기"><img src="assets/img/cut/led-camellia.webp" alt="" width="640" height="552"></button>
+            <span class="hflower__stem" aria-hidden="true"></span>
+          </div>
+          <div class="hflower__card">
+            <span class="pno">GF-028</span>
+            <strong class="hflower__name">LED 동백</strong>
+            <button class="add add--hero" type="button" data-add="GF-028" aria-pressed="false"><span class="add__t">견적함에 담기</span><span class="sr-only"> LED 동백</span></button>
+          </div>
+        </li>
+      </ul>
       </div>
     </div>
   </section>
@@ -103,6 +141,30 @@
       <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><strong>설치</strong><span>가서 세워 드려요</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z"/><path d="M14 7l3 3"/></svg><div><strong>주문제작</strong><span>색·크기를 맞춰 만들어요</span></div></li>
     </ul>
+  </section>
+
+  <!-- 기획전 배너 2장 (v5 큰 배너의 2·3번을 여기로 내렸다) -->
+  <section class="promo" aria-label="기획전">
+    <div class="wrap promo__in">
+      <a class="pbanner pbanner--blush" href="#t-wedding">
+        <div class="pbanner__text">
+          <p class="pbanner__tag">웨딩</p>
+          <h2 class="pbanner__title">웨딩 아치에 얹는<br>오간자 꽃</h2>
+          <p class="pbanner__lead">오간자(비치는 얇은 천)로 만든 꽃이에요. 버진로드 양옆과 포토월에도 세워요.</p>
+          <span class="pbanner__go">웨딩 꽃 보기</span>
+        </div>
+        <img src="assets/img/p/organza-arch.jpg" alt="야외 웨딩 아치에 얹은 큰 핑크 오간자 꽃" width="800" height="800" loading="lazy">
+      </a>
+      <a class="pbanner pbanner--black" href="#t-popup">
+        <div class="pbanner__text">
+          <p class="pbanner__tag">팝업 · 쇼윈도</p>
+          <h2 class="pbanner__title">쇼윈도를 채우는<br>색색의 큰 꽃</h2>
+          <p class="pbanner__lead">매장 입구와 로비, 진열장 안에 세워요.</p>
+          <span class="pbanner__go">팝업·쇼윈도 꽃 보기</span>
+        </div>
+        <img src="assets/img/p/organza-window.jpg" alt="유리 진열장 안에 세운 색색의 큰 오간자 꽃" width="1200" height="1200" loading="lazy">
+      </a>
+    </div>
   </section>
 
   <!-- 온라인 쇼룸: 공간별 큰 사진 (JS가 그린다) -->
@@ -357,6 +419,6 @@
 </dialog>
 
 <script src="assets/js/products.js?v=c806f747b4" defer></script>
-<script src="assets/js/main.js?v=568eea6142" defer></script>
+<script src="assets/js/main.js?v=009511a2fc" defer></script>
 </body>
 </html>
