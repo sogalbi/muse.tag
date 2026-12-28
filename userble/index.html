@@ -74,7 +74,7 @@ nav.menu a:hover{color:var(--gold-hi)}
 header.top .btn{min-height:44px;padding:0 20px;font-size:15px}
 
 /* ===== hero ===== */
-.hero{padding:clamp(34px,4.5vw,64px) 0 clamp(60px,6vw,90px);overflow:hidden}
+.hero{padding:clamp(22px,2.2vw,40px) 0 clamp(52px,5.4vw,84px);overflow:hidden}
 .hero-chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:-.01em}
 .chip-gold{background:var(--gold);color:var(--ink)}
@@ -83,8 +83,8 @@ header.top .btn{min-height:44px;padding:0 20px;font-size:15px}
 .giant{margin-top:clamp(18px,2.4vw,30px);font-size:clamp(58px,8.3vw,150px);line-height:.88;font-weight:900;letter-spacing:-.055em;white-space:nowrap;
   background:linear-gradient(100deg,#f4f1e8 0%,#f4f1e8 38%,#e7cf98 64%,#c9a45c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .giant .w2{display:inline}
-.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,4vw,64px);align-items:end;margin-top:clamp(28px,3.4vw,48px)}
-.hero h1{font-size:clamp(40px,4.6vw,74px);line-height:1.08;font-weight:870;letter-spacing:-.048em}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(30px,4vw,64px);align-items:start;margin-top:clamp(16px,1.6vw,30px)}
+.hero h1{font-size:clamp(40px,4.4vw,74px);line-height:1.08;font-weight:870;letter-spacing:-.048em}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero .lead{max-width:560px}
 .ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:800;font-size:16.5px}
@@ -93,14 +93,10 @@ header.top .btn{min-height:44px;padding:0 20px;font-size:15px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero-note{margin-top:16px;font-size:14px;color:var(--muted)}
 .hero-note b{color:var(--cream)}
-.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
-.hcard{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/16;background:#151512;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.hcard:nth-child(2){margin-top:46px}
-.hcard video,.hcard img{width:100%;height:100%;object-fit:cover}
-.hcard .tag{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;background:rgba(5,5,5,.66);font-size:12px;font-weight:800;color:var(--gold-hi);backdrop-filter:blur(4px)}
-.hcard .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:800;font-size:15px;line-height:1.3}
-.hcard .cap small{display:block;font-weight:600;font-size:12.5px;color:var(--body);margin-top:3px}
-.ai-note{margin-top:12px;font-size:12.5px;color:var(--faint);text-align:right}
+.hero-flow .strip{--cw:clamp(150px,calc((100vh - 530px)*.5625),272px);margin-top:clamp(20px,1.8vw,32px)}
+.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:10px}
+.ai-note{font-size:12.5px;color:var(--faint)}
+.hero-foot .strip-stop{min-height:42px;font-size:14px;padding:0 16px}
 
 /* ===== marquee ===== */
 .band{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);overflow:hidden;background:var(--black)}
@@ -288,8 +284,8 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(60px,7vw,96px) 0 calc
   .giant{white-space:normal;font-size:clamp(56px,17.5vw,120px)}
   .giant .w2{display:block}
   .hero-grid,.shop .wrap,.films-head,.who .wrap,.faq-wrap,.apply-grid{grid-template-columns:1fr}
-  .hero-cards{order:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  .hcard:nth-child(2){margin-top:28px}
+  .hero-flow .strip{margin-top:20px}
+  .hero-foot{margin-top:10px}
   .tri{grid-template-columns:1fr;gap:34px}
   .tri .ph{aspect-ratio:4/3}
   .who-ph{aspect-ratio:4/5;max-width:520px}
@@ -313,9 +309,8 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(60px,7vw,96px) 0 calc
   .hero h1{font-size:clamp(36px,10.6vw,46px)}
   .ticks{font-size:15.5px;gap:10px 16px}
   .hero-cta .btn{flex:1 1 100%}
-  .hcard .cap{font-size:13px;padding:30px 8px 8px}
-  .hcard .cap small{display:none}
-  .hcard .tag{font-size:10.5px;padding:4px 8px;left:6px;top:6px}
+  .giant{font-size:clamp(50px,16vw,84px);margin-top:14px}
+  .hero-flow .strip{--cw:clamp(126px,36vw,150px)}
   .film .cap{font-size:15px;padding:40px 10px 10px}
   .strip-foot{flex-wrap:nowrap;gap:12px}
   .strip-ask p{font-size:18.5px}
@@ -355,15 +350,24 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(60px,7vw,96px) 0 calc
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-top">
       <div class="hero-chips">
         <span class="chip chip-gold">UGC 크리에이터 모집</span>
         <span class="chip chip-line">틱톡샵 한국 출시 <b>2027년 3월 예정</b></span>
       </div>
       <p class="giant" aria-hidden="true"><span class="gt">CREATORS <span class="w2">WANTED<span style="color:var(--gold)">.</span></span></span></p>
+    </div>
+    <div class="hero-flow">
+      <div class="strip" id="heroStrip" role="group" aria-label="촬영 장면 샘플 12편, 옆으로 이어서 지나감"></div>
+      <div class="wrap hero-foot">
+        <p class="ai-note">촬영 방식을 보여 주는 AI 생성 콘셉트 샘플</p>
+        <button type="button" class="strip-stop" id="heroStop" aria-pressed="false"><i aria-hidden="true"></i><span>멈추기</span></button>
+      </div>
+    </div>
+    <div class="wrap hero-copy">
       <div class="hero-grid">
+        <h1>팔로워가 적어도,<br><em>제품 쓰는 순간</em>만<br>찍으면 됩니다.</h1>
         <div>
-          <h1>팔로워가 적어도,<br><em>제품 쓰는 순간</em>만<br>찍으면 됩니다.</h1>
           <p class="lead">userble은 브랜드 후기 영상(UGC)을 만드는 회사입니다. 브랜드 제품을 받아 집에서 써 보고, 그 장면을 폰으로 찍어 보내 주세요. 영상 한 건마다 정산합니다.</p>
           <div class="ticks" aria-label="크리에이터 혜택">
             <span>제품 제공</span><span>촬영 가이드</span><span>집에서 촬영</span><span>건별 정산</span>
@@ -373,26 +377,6 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(60px,7vw,96px) 0 calc
             <a class="btn btn-line" href="#finished">어떤 영상인지 보기</a>
           </div>
           <p class="hero-note">지원서는 짧아요 — <b>활동명, SNS 링크, 이메일, 전화, 관심 분야, 촬영 가능 여부</b></p>
-        </div>
-        <div>
-          <div class="hero-cards">
-            <figure class="hcard">
-              <video src="assets/v/f07.mp4?v=1034d839" poster="assets/v/f07p.webp?v=c50f72c3" muted loop playsinline autoplay preload="metadata" aria-label="한국 크리에이터가 세럼을 들고 카메라를 보며 리뷰를 말하는 모습"></video>
-              <span class="tag">리뷰</span>
-              <figcaption class="cap">목소리 리뷰<small>카메라 보고 한마디</small></figcaption>
-            </figure>
-            <figure class="hcard">
-              <video src="assets/v/f02.mp4?v=6a07dbaa" poster="assets/v/f02p.webp?v=bd75855e" muted loop playsinline autoplay preload="metadata" aria-label="한국 크리에이터가 집에서 립 틴트를 바르는 모습"></video>
-              <span class="tag">메이크업</span>
-              <figcaption class="cap">립<small>바르는 순간의 발색</small></figcaption>
-            </figure>
-            <figure class="hcard">
-              <video src="assets/v/f04.mp4?v=073e8a38" poster="assets/v/f04p.webp?v=3501478a" muted loop playsinline autoplay preload="metadata" aria-label="한국 크리에이터가 택배 상자에서 스킨케어 제품을 꺼내는 모습"></video>
-              <span class="tag">언박싱</span>
-              <figcaption class="cap">언박싱<small>상자를 여는 순간부터</small></figcaption>
-            </figure>
-          </div>
-          <p class="ai-note">촬영 방식을 보여 주는 AI 생성 콘셉트 샘플</p>
         </div>
       </div>
     </div>
@@ -520,7 +504,7 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(60px,7vw,96px) 0 calc
         <p class="lead">제형 클로즈업부터 언박싱, 목소리 리뷰, 강아지 간식까지. 같은 제품도 어떻게 찍느냐에 따라 전혀 다른 영상이 됩니다.</p>
       </div>
     </div>
-    <div class="strip" id="strip" role="group" aria-label="촬영 장면 샘플 24편, 옆으로 이어서 지나감"></div>
+    <div class="strip" id="strip" role="group" aria-label="촬영 장면 샘플 18편, 옆으로 이어서 지나감"></div>
     <div class="wrap">
       <div class="strip-foot">
         <div class="strip-ask"><p>이런 영상, 직접 찍어 보실래요?<small>집에서, 폰 하나로</small></p><a class="btn btn-gold" href="#apply">지원하기 <span class="arr">→</span></a></div>
@@ -690,7 +674,7 @@ footer{border-top:1px solid var(--line-soft);padding:clamp(60px,7vw,96px) 0 calc
 <div class="sticky-cta" id="stickyCta"><a class="btn btn-gold" href="#apply">크리에이터 지원하기 <span class="arr">→</span></a></div>
 
 <script>
-// ===== sample films (24) =====
+// ===== sample films =====
 var FILMS=[
  {id:'f01',tag:'스킨케어',t:'제형 클로즈업',alt:'스포이트로 손등에 세럼을 떨어뜨리는 손'},
  {id:'f02',tag:'메이크업',t:'립',alt:'한국 크리에이터가 집에서 립 틴트를 바르는 모습'},
@@ -717,25 +701,36 @@ var FILMS=[
  {id:'f16',tag:'향수',t:'향수',alt:'외출 전 현관에서 손목에 향수를 뿌리는 모습, 얼굴은 나오지 않음'},
  {id:'f17',tag:'메이크업',t:'출근 준비',alt:'한국 크리에이터가 아침에 집에서 블러셔를 바르며 출근 준비를 하는 모습'}
 ];
+// 첫 화면 띠: 블렌더로 구도를 잡고 만든 6편(g01~g06) + 위 목록에서 6편. 아래 띠에는 나머지만 나온다
+var NEW=[
+ {id:'g04',tag:'스킨케어',t:'크림 제형',alt:'크림통에서 두 손가락으로 크림을 떠서 문질러 보는 손, 얼굴은 나오지 않음'},
+ {id:'g02',tag:'일상',t:'커피 한 잔 수다',alt:'한국인 여성이 주방에서 종이컵을 들고 이야기하는 모습'},
+ {id:'g06',tag:'메이크업',t:'립스틱 클로즈업',alt:'흑인 여성이 아랫입술에 립스틱을 바르는 얼굴 클로즈업'},
+ {id:'g01',tag:'리뷰',t:'카메라 보고 설명',alt:'흑인 남성이 책장 앞에서 두 손으로 짚어 가며 설명하는 모습'},
+ {id:'g05',tag:'스킨케어',t:'남자 선크림',alt:'한국인 남성이 피부색에 맞는 선크림을 손끝으로 볼에 펴 바르는 모습'},
+ {id:'g03',tag:'스킨케어',t:'제품 살펴보기',alt:'백인 여성이 주방에 서서 제품 병을 살펴보는 전신 모습'}
+];
+var pick=['f07','f18','f04','f02','f05','f20'];
+var TOP=[];NEW.forEach(function(n,i){TOP.push(n,FILMS.filter(function(f){return f.id===pick[i]})[0])});
+var REST=FILMS.filter(function(f){return pick.indexOf(f.id)<0});
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ===== 옆으로 흐르는 영상 띠: 24장이 고리처럼 이어진다. 화면에 보이는 영상만 재생 =====
-(function(){
-  var strip=document.getElementById('strip'),btn=document.getElementById('stripStop');
-  strip.innerHTML=FILMS.map(function(f){
-    return '<article class="film"><video src="assets/s/'+f.id+'.mp4?v=4d84e67a" poster="assets/v/'+f.id+'p.webp?v=4d84e67a" muted loop playsinline preload="none" aria-label="'+f.alt+'"></video>'
+// ===== 옆으로 흐르는 영상 띠: 고리처럼 이어진다. 화면에 보이는 영상만 재생. dir 1=왼쪽으로, -1=오른쪽으로 =====
+function flow(strip,btn,list,dir){
+  strip.innerHTML=list.map(function(f){
+    return '<article class="film"><video src="assets/s/'+f.id+'.mp4?v=2401f266" poster="assets/v/'+f.id+'p.webp?v=2401f266" muted loop playsinline preload="none" aria-label="'+f.alt+'"></video>'
      +'<span class="tag">'+f.tag+'</span><span class="cap">'+f.t+'</span></article>';
   }).join('');
   var cards=[].slice.call(strip.children),vids=cards.map(function(c){return c.querySelector('video')});
   var step=0,total=0,vw=0,speed=0,x=0,v=0,last=0,raf=0,still=reduce,seen=false,drag=null,moved=false;
   function size(){var w=cards[0].offsetWidth,old=step;vw=strip.clientWidth;step=w+(vw<=640?10:14);total=step*cards.length;
-    speed=vw<=640?150:Math.min(230,120+vw*.06);           // 초당 px
+    speed=dir*(vw<=640?150:Math.min(230,120+vw*.06));           // 초당 px
     if(old)x=x/old*step;else x=-step*.35;place()}
   function place(){cards.forEach(function(c,i){
     var p=(((i*step-x)%total)+total)%total;if(p>total-step)p-=total;
     c.style.transform='translate3d('+p.toFixed(2)+'px,0,0)';
     var el=vids[i],on=seen&&p<vw&&p>-step;
-    if(seen&&p<vw+step*2&&el.preload==='none')el.preload='auto';
+    if(seen&&(p<vw+step*2||p>total-step*3)&&el.preload==='none')el.preload='auto';
     if(on&&!(reduce&&still)){if(el.paused&&!el.wait){el.wait=true;var q=el.play();if(q&&q.then)q.then(function(){el.wait=false},function(){setTimeout(function(){el.wait=false},600)});else el.wait=false}}
     else if(!el.paused)el.pause();
   })}
@@ -755,7 +750,9 @@ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   hold(still);size();window.addEventListener('resize',size);
   function show(on){seen=on;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}if(!on)place()}
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){show(es[es.length-1].isIntersecting)},{rootMargin:'120px 0px'}).observe(strip);else show(true);
-})();
+}
+flow(document.getElementById('heroStrip'),document.getElementById('heroStop'),TOP,1);
+flow(document.getElementById('strip'),document.getElementById('stripStop'),REST,-1);
 
 // ===== play: in-view videos =====
 if('IntersectionObserver' in window){
@@ -763,11 +760,7 @@ if('IntersectionObserver' in window){
     var v=en.target; if(en.isIntersecting&&!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause();
   })},{threshold:.6});
   document.querySelectorAll('video[data-inview]').forEach(function(v){io.observe(v)});
-  // hero videos: pause when off screen
-  var heroIo=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!reduce){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.1});
-  document.querySelectorAll('.hcard video').forEach(function(v){heroIo.observe(v)});
 }
-if(reduce)document.querySelectorAll('.hcard video').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
 
 // ===== finished films: muted in view, sound on tap (one at a time) =====
 (function(){
@@ -800,7 +793,7 @@ function fitGiant(){var g=document.querySelector('.giant'),s=g.querySelector('.g
 fitGiant();window.addEventListener('resize',fitGiant);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitGiant);
 
 // ===== mobile sticky CTA =====
-var sticky=document.getElementById('stickyCta'),heroEl=document.querySelector('.hero'),applyEl=document.getElementById('apply');
+var sticky=document.getElementById('stickyCta'),heroEl=document.querySelector('.hero-cta'),applyEl=document.getElementById('apply');
 var heroGone=false,applyIn=false;
 function upd(){sticky.classList.toggle('show',heroGone&&!applyIn)}
 if('IntersectionObserver' in window){
