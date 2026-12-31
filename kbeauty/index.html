@@ -39,11 +39,30 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(560px,
 nav button{flex:1;border:0;background:none;font-size:14px;font-weight:700;padding:8px;color:#9a9388;cursor:pointer}
 nav button.on{color:#1c1a17}
 footer{font-size:12px;color:#9a9388;line-height:1.7;padding:8px 2px}
+
+.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+.spec th,.spec td{border:1px solid #e7e1d6;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.5}
+.spec th{background:#faf7f0;width:92px;color:#6b655c;font-weight:700;white-space:nowrap}
+.spec a{color:#1c1a17;font-weight:700}
+.ingTable{margin-top:12px}
+.ingTable h3{font-size:14px;margin:0 0 8px}
+.fullIng{font-size:12.5px;line-height:1.7;color:#4c473f;background:#faf8f3;border:1px solid #eee7da;border-radius:12px;padding:10px 12px;word-break:keep-all}
+.unconfirmed{font-size:13px;color:#8a5a00;background:#fff6e0;border:1px solid #f0dfae;border-radius:12px;padding:10px 12px;line-height:1.6}
+.niche{margin-top:12px;background:#1c1a17;color:#f6f4ef;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.65}
+.niche b{color:#ffd9a8}
+.compare{margin:28px 0 8px}
+.compare h2{font-size:20px;margin:0 0 6px}
+.compare .sub2{font-size:13px;color:#6b655c;margin:0 0 12px;line-height:1.55}
+.tableWrap{overflow-x:auto;border:1px solid #e7e1d6;border-radius:14px;background:#fff}
+table.cmp{border-collapse:collapse;font-size:12.5px;min-width:760px;width:100%}
+table.cmp th,table.cmp td{border-bottom:1px solid #f0eadd;padding:8px 10px;text-align:left;white-space:nowrap;line-height:1.45}
+table.cmp th{background:#faf7f0;cursor:pointer;position:sticky;top:0}
+table.cmp td.wrapCell{white-space:normal;min-width:150px}
 </style></head><body>
 <div class="wrap">
 <header>
 <h1>다이소·올리브영에 들어간<br>중소 화장품만 모았어요</h1>
-<p class="sub">한국 중소 브랜드 제품의 가격, 입점처, 용량, 성분 표기를 한곳에서 비교하세요. 효능을 단정하지 않고 성분 사실만 적습니다.</p>
+<p class="sub">한국 중소 브랜드 제품의 가격, 입점처, 용량, 단가, 전성분까지 세부표로 비교하세요. 효능을 단정하지 않고 성분 사실만 적습니다.</p>
 </header>
 <div class="trust">광고비 없이 소개합니다. 유료 소개가 생기면 광고라고 표시합니다. 가격은 확인일 기준이며, 링크는 가격 출처입니다.</div>
 <input class="search" id="q" type="search" placeholder="브랜드·제품·성분 검색">
@@ -51,6 +70,7 @@ footer{font-size:12px;color:#9a9388;line-height:1.7;padding:8px 2px}
 <div class="chips" id="cats"></div>
 <p class="count" id="count"></p>
 <main id="list"></main>
+<section class="compare" id="compare"></section>
 <footer>가격과 입점 정보는 각 제품의 확인일 기준입니다. 구매 전 매장과 공식 페이지에서 가격·전성분을 다시 확인하세요.</footer>
 </div>
 <nav><button id="tabAll" class="on">탐색</button><button id="tabFav">찜</button></nav>
@@ -76,11 +96,46 @@ const PRODUCTS=[
 {"badge":null,"brand":"넘버즈인","category":"스킨케어","channels":["olive"],"checkedAt":"2026-12-28","compareNote":null,"hue":240,"ingredients":["갈락토미세스","비피다"],"listPrice":42000,"name":"3번 보들보들 결 세럼 더블 기획","price":26900,"slug":"numbuzin-no3-serum-olive","img":"img/numbuzin-no3-serum-olive.svg","imgCredit":"사진 출처: 올리브영 공식 상품페이지","sourceLabel":"가격 출처 보기","sourceUrl":"https://tripsight.co.kr/blog/en/geo-0ca7dcafa6e66bf749fe52b8","tagline":"제품에 번호를 붙이는 방식으로 기억하게 만든 브랜드","unitNote":"기획 구성 기준","volume":"30ml 더블 기획","whyStocked":"넘버즈인은 제품명에 번호를 붙여 고민별로 고르게 만든 중소 브랜드다. 3번 세럼은 갈락토미세스·비피다 발효 성분 표기를 전면에 둔 제품으로 올리브영에서 기획 구성으로 팔린다."},
 {"badge":null,"brand":"라운드랩","category":"선케어","channels":["olive"],"checkedAt":"2026-12-28","compareNote":null,"hue":100,"ingredients":["자작나무수액","히알루론산"],"listPrice":25000,"name":"자작나무 수분 선크림 기획","price":17500,"slug":"roundlab-birch-sunscreen-olive","img":"img/roundlab-birch-sunscreen-olive.svg","imgCredit":"사진 출처: 올리브영 공식 상품페이지","sourceLabel":"가격 출처 보기","sourceUrl":"https://tripsight.co.kr/blog/en/geo-0ca7dcafa6e66bf749fe52b8","tagline":"독도 토너에 이어 선케어까지 넓힌 라운드랩","unitNote":"정가 ml당 500원","volume":"50ml 기획","whyStocked":"라운드랩 자작나무 선크림은 올리브영 선케어 매대에서 꾸준히 팔리는 제품이다. 토너로 입지를 만든 브랜드가 선케어로 확장한 흐름을 보여준다."}
 ];
+const EXTRA={"vt-reedle-shot-100-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1049275", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "다이소판 2ml×6 스틱(3,000원, ml당 250원) vs 50ml 병(ml당 약 640원). 다이소판은 별도 품목 보고 제품이라 병 제품 전성분과 같다고 보면 안 됨"}, "sungboon-green-tomato-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1060481", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "다이소판은 '플레인' 표기 별도 제품. 올리브영 원본과 성분 구성이 다를 수 있어 전성분 각각 확인 필요"}, "vt-pdrn-toner-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1067495", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "200ml 5,000원, ml당 25원. VT 공식몰 PDRN 토너 250ml는 다른 제품"}, "boncept-retinol-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1055168", "officialLabel": "다이소몰 공식 상품페이지", "maker": "책임판매업자 (주)토니모리 (토니모리 공식몰 고시)", "full": null, "niche": "토니모리의 다이소 전용 세컨드 브랜드. 공식몰 고시에도 전성분은 '상세페이지 참조'로 표기"}, "madeca21-soothing-cream-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1044554", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "다이소몰 상품명은 '마데카21 테카 솔루션 수딩 크림 50ml'. 동국제약 마데카 계열 브랜드"}, "mommycare-seagrape-pack-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1075034", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "80매 5,000원, 1매당 약 63원. 자사몰 쿨링 스킨팩 120매는 다른 구성"}, "ilso-pore-softener-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1087753", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "다이소판 60g vs 올리브영 일소 슈퍼 멜팅 세범 소프트너 150g은 다른 제품. 이름·용량으로 구분 필요"}, "ipkn-blur-pact-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=B202604016090", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "5.5g 소용량, 라벤더/그린 색상별 전성분이 다를 수 있음"}, "sonpark-color-balm-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048916", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "01 선셋 등 색상별 전성분이 다를 수 있음"}, "tag-dual-blush-daiso": {"official": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1045424", "officialLabel": "다이소몰 공식 상품페이지", "maker": null, "full": null, "niche": "투쿨포스쿨 다이소 전용 세컨드 브랜드. 블러셔/하이라이터 2구 구성이라 좌·우 전성분 분리 확인 필요"}, "torriden-divein-serum-olive": {"official": "https://us.oliveyoung.com/products/UA56625219", "officialLabel": "올리브영 공식 영문몰 (전성분 출처)", "maker": null, "full": "Water, Butylene Glycol, Glycerin, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Sodium Hyaluronate Crosspolymer, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Sodium Acetylated Hyaluronate, Hydrolyzed Sodium Hyaluronate, Allantoin, Ectoin, Glycyrrhiza Uralensis (Licorice) Extract, 2,3-Butanediol, Trehalose, Betaine, Propanediol, Portulaca Oleracea Extract, Hamamelis Virginiana (Witch Hazel) Leaf Extract, Madecassoside, Madecassic Acid, Ceramide NP, Beta-Glucan, Malachite Extract, Cholesterol, Pentylene Glycol, Glyceryl Acrylate/Acrylic Acid Copolymer, PVM/MA Copolymer, Polyglyceryl-10 Laurate, Xanthan Gum, Tromethamine, Carbomer, Ethylhexylglycerin, Scutellaria Baicalensis Root Extract, Paeonia Suffruticosa Root Extract", "niche": "히알루론산 계열 성분이 전성분에 5종 표기. 영문 공식몰 표기 기준이며 국내 한글 고시와 표기 방식이 다를 수 있음"}, "anua-heartleaf-toner-olive": {"official": "https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000252696", "officialLabel": "올리브영 공식 상품페이지", "maker": "아누아 공식몰 250ml 고시 기준 제조 한국콜마(주)·책임판매 (주)더파운더즈 (350ml 동일 여부 미확인)", "full": null, "niche": "현재 올리브영 상품명은 '어성초 77 히알루론산 수분 진정 토너 350ml'로 리뉴얼 표기. 공식몰 250ml 고시와 350ml 표기가 같은지 미확인"}, "roundlab-dokdo-toner-olive": {"official": "https://us.oliveyoung.com/products/UA46196074", "officialLabel": "올리브영 공식 영문몰 (전성분 출처)", "maker": null, "full": "WATER, BUTYLENE GLYCOL, GLYCERIN, PENTYLENE GLYCOL, PROPANEDIOL, CHONDRUS CRISPUS EXTRACT, SACCHARUM OFFICINARUM (SUGARCANE) EXTRACT, SEA WATER, 1,2-HEXANEDIOL, PROTEASE, BETAINE, PANTHENOL, ETHYLHEXYLGLYCERIN, ALLANTOIN, XANTHAN GUM, DISODIUM EDTA", "niche": "전성분 16개로 짧은 편. 해양심층수는 영문 표기 SEA WATER로 들어감"}, "skin1004-centella-ampoule-olive": {"official": "https://us.oliveyoung.com/products/UA43792133", "officialLabel": "올리브영 공식 영문몰 (전성분 출처)", "maker": null, "full": "Water, Glycerin, Butylene Glycol, Centella Asiatica Extract, 1,2-Hexanediol, Cellulose Gum, Ethylhexylglycerin", "niche": "전성분 7개. 병풀추출물이 4번째 표기이며 함량은 이 표기에 없음"}, "skin1004-hyalu-cica-sun-olive": {"official": "https://global.oliveyoung.com/product/detail?prdtNo=GA220715346", "officialLabel": "올리브영 글로벌 공식 상품페이지", "maker": null, "full": null, "niche": "미국판은 Avobenzone/Homosalate 등 미국 OTC 처방이라 국내판과 다름. 국내 전성분은 국내 고시 확인 필요"}, "mediheal-madecassoside-mask-olive": {"official": "https://www.medihealshop.com/product/리뉴얼-마데카소사이드-에센셜-마스크-흔적-리페어-10매/1035/category/94/display/1/", "officialLabel": "메디힐 공식몰 (전성분 출처)", "maker": "제조업자 ㈜엘에스화장품 · 책임판매 엘앤피코스메틱㈜ (공식몰 고시)", "full": "정제수, 프로판다이올, 다이프로필렌글라이콜, 나이아신아마이드, 글리세린, 1,2-헥산다이올, 트레할로오스, 하이드록시아세토페논, 알지닌, 카보머, 폴리글리세릴-10라우레이트, 에틸헥실글리세린, 폴리글리세릴-4라우레이트, 잔탄검, 다이소듐이디티에이, 옥틸도데세스-16, 연필향나무오일, 마데카소사이드(50 ppm), 서양배추출물, 호호바씨오일, 다마스크장미꽃수, 광곽향오일, 글리세릴아크릴레이트/아크릴릭애씨드코폴리머, 오리스뿌리추출물, 멜론추출물, 불가리스쑥오일, 서양송악잎/줄기추출물, 로즈마리잎오일, 부틸렌글라이콜, 해수, 소듐하이알루로네이트, 병풀추출물, 소듐하이알루로네이트크로스폴리머, 하이드롤라이즈드글라이코사미노글리칸, 하이드로제네이티드레시틴, 향부자추출물, 벤질글라이콜, 하이드롤라이즈드하이알루로닉애씨드, 하이알루로닉애씨드, 판테놀, 세라마이드엔피", "niche": "현행 '흔적 리페어' 처방 기준 마데카소사이드 50ppm 표기. 구 처방(한국콜마 제조, 10ppm)과 다름"}, "biodance-collagen-mask-olive": {"official": "https://biodance.co.kr/product/16%EB%A7%A4%EC%9E%85-%EB%B0%94%EC%9D%B4%EC%98%A4-%EC%BD%9C%EB%9D%BC%EA%B2%90-%EB%A6%AC%EC%96%BC-%EB%94%A5-%EB%A7%88%EC%8A%A4%ED%81%AC/132/", "officialLabel": "바이오던스 공식몰 (전성분 출처)", "maker": "제조업자 (주)아이큐어 · 책임판매 (주)뷰티셀렉션 (공식몰 고시)", "full": "정제수, 갈락토미세스발효여과물, 글리세린, 아크릴레이트코폴리머, 나이아신아마이드, 캐롭검, 아이리쉬모스추출물, 다이프로필렌글라이콜, 알진, 베타인, 1,2-헥산다이올, 포타슘클로라이드, 하이드록시아세토페논, 아가, 폴리글리세릴-10라우레이트, 카프릴릴글라이콜, 수크로오스, 알란토인, 하이드롤라이즈드하이알루로닉애씨드, 에틸헥실글리세린, 아데노신, 다이소듐이디티에이, 서양배추출물, 다마스크장미꽃수, 콜라겐추출물(55,000ppb), 오리스뿌리추출물, 멜론추출물, 서양송악잎/줄기추출물, 부틸렌글라이콜, 다이포타슘글리시리제이트, 비피다발효여과물, 락토바실러스발효용해물, 락토바실러스발효물, 토코페롤", "niche": "콜라겐추출물 55,000ppb 표기. 갈락토미세스발효여과물이 전성분 2번째"}, "numbuzin-no3-serum-olive": {"official": "https://us.oliveyoung.com/products/UA29577498", "officialLabel": "올리브영 공식 영문몰 (전성분 출처)", "maker": null, "full": "Bifida Ferment Lysate, Galactomyces Ferment Filtrate, Butylene Glycol, Methyl Gluceth-20, Water, Niacinamide, PEG-90, 1,2-Hexanediol, Glycerin, Squalane, Alteromonas Ferment Extract, Silk Extract, Goat Milk Extract, Lactobacillus Ferment Lysate, Bakuchiol, Hydrogenated Lecithin, Sodium Hyaluronate, Panthenol, Adenosine, Glycereth-26, Xanthan Gum, Dipotassium Glycyrrhizate, Kojic Acid, Polyglyceryl-3 Distearate, Glyceryl Stearate SE, Glyceryl Stearate Citrate, Polyglyceryl-3 Methylglucose Distearate, Carbomer, Tromethamine, Allantoin, Ethylhexylglycerin, Caprylyl Glycol, Tropolone, Disodium EDTA", "niche": "비피다발효용해물·갈락토미세스발효여과물이 전성분 1·2번째, 정제수는 5번째. 바쿠치올·코직애씨드 포함 현행 처방 표기"}, "roundlab-birch-sunscreen-olive": {"official": "https://roundlab.co.kr/product/자작나무-수분-선크림-50ml/138/", "officialLabel": "라운드랩 공식몰", "maker": null, "full": null, "niche": "미국판은 Avobenzone/Homosalate/Octisalate 미국 OTC 처방이라 국내판과 다름. 국내 전성분은 국내 고시 확인 필요"}};
 let channel="all",cat="all",tab="all";
 let favs=new Set(JSON.parse(localStorage.getItem("kbeauty-favs")||"[]"));
 const won=n=>n.toLocaleString("ko-KR")+"원";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function chips(el,items,val,fn){el.innerHTML=items.map(([v,l])=>`<button class="chip ${val===v?"on":""}" data-v="${v}">${l}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));}
+
+const chLabel=p=>p.channels.map(c=>c==="daiso"?"다이소":"올리브영").join(" · ");
+function specTable(p){const e=EXTRA[p.slug]||{};const rows=[
+ ["브랜드",esc(p.brand)+(p.badge?" ("+esc(p.badge)+")":"")],
+ ["제품명",esc(p.name)],
+ ["입점처",chLabel(p)],
+ ["가격",won(p.price)+(p.listPrice?" (정가 "+won(p.listPrice)+")":"")],
+ ["용량",esc(p.volume)],
+ ["단가",esc(p.unitNote)],
+ ["카테고리",esc(p.category)],
+ e.maker?["제조·판매",esc(e.maker)]:null,
+ ["가격 확인일",esc(p.checkedAt)],
+ ["출처",`<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.sourceLabel)}</a>`+(e.official?` · <a href="${esc(e.official)}" target="_blank" rel="noopener noreferrer">${esc(e.officialLabel||"공식 상품페이지")}</a>`:"")]
+].filter(Boolean);
+ return `<table class="spec">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table>`;}
+function ingBlock(p){const e=EXTRA[p.slug]||{};
+ if(e.full){const list=e.full.split(",").map(x=>x.trim()).filter(Boolean);
+  return `<div class="ingTable"><h3>전성분표 (${list.length}개)</h3><div class="fullIng">${esc(e.full)}</div><div class="checked">전성분 출처: <a href="${esc(e.official)}" target="_blank" rel="noopener noreferrer">${esc(e.officialLabel||"공식 출처")}</a></div></div>`;}
+ return `<div class="ingTable"><h3>전성분표</h3><div class="unconfirmed">전성분 미확인 — 공식 고시 텍스트를 확보하지 못했습니다. 구매 전 제품 뒷면과 <a href="${esc(e.official||p.sourceUrl)}" target="_blank" rel="noopener noreferrer">공식 상품페이지 고시</a>를 확인하세요.</div></div>`;}
+let cmpSort={key:"price",dir:1};
+function renderCompare(){
+ const rows=[...PRODUCTS].sort((a,b)=>{const k=cmpSort.key;let va=a[k],vb=b[k];
+  if(k==="channels"){va=chLabel(a);vb=chLabel(b);}
+  if(k==="ingredients"){va=a.ingredients.join(",");vb=b.ingredients.join(",");}
+  if(k==="full"){va=EXTRA[a.slug]?.full?1:0;vb=EXTRA[b.slug]?.full?1:0;}
+  return (va>vb?1:va<vb?-1:0)*cmpSort.dir;});
+ const th=(k,l)=>`<th data-sort="${k}">${l}${cmpSort.key===k?(cmpSort.dir>0?" ▲":" ▼"):""}</th>`;
+ document.getElementById("compare").innerHTML=`<h2>전체 비교표</h2><p class="sub2">19개 한 표로 정리했습니다. 열 제목을 누르면 정렬됩니다. 전성분 확보 여부는 공식 고시 텍스트 기준입니다.</p>
+ <div class="tableWrap"><table class="cmp"><thead><tr>${th("brand","브랜드")}${th("name","제품")}${th("channels","입점처")}${th("price","가격")}${th("volume","용량")}${th("unitNote","단가")}${th("ingredients","핵심 성분")}${th("full","전성분")}</tr></thead>
+ <tbody>${rows.map(p=>`<tr><td>${esc(p.brand)}</td><td class="wrapCell">${esc(p.name)}</td><td>${chLabel(p)}</td><td>${won(p.price)}</td><td>${esc(p.volume)}</td><td>${esc(p.unitNote)}</td><td class="wrapCell">${esc(p.ingredients.join(", ")||"-")}</td><td>${EXTRA[p.slug]?.full?"확보":"미확인"}</td></tr>`).join("")}</tbody></table></div>`;
+ document.querySelectorAll("[data-sort]").forEach(el=>el.onclick=()=>{const k=el.dataset.sort;
+  if(cmpSort.key===k)cmpSort.dir*=-1;else{cmpSort.key=k;cmpSort.dir=1;}renderCompare();});
+}
+
 function render(){
  chips(document.getElementById("channels"),[["all","전체"],["daiso","다이소"],["olive","올리브영"],["both","둘 다"]],channel,v=>{channel=v;render()});
  const cats=["all",...new Set(PRODUCTS.map(p=>p.category))];
@@ -106,6 +161,9 @@ function render(){
   <p class="tag">${esc(p.tagline)}</p>
   <div class="priceRow"><span class="price">${won(p.price)}</span>${p.listPrice?`<span class="list">${won(p.listPrice)}</span>`:""}<span class="unit">${esc(p.volume)} · ${esc(p.unitNote)}</span></div>
   ${p.ingredients.length?`<div class="ing">${p.ingredients.map(i=>`<span>${esc(i)} 함유</span>`).join("")}</div>`:""}
+  ${specTable(p)}
+  ${ingBlock(p)}
+  ${EXTRA[p.slug]&&EXTRA[p.slug].niche?`<div class="niche"><b>니치 포인트</b><br>${esc(EXTRA[p.slug].niche)}</div>`:""}
   <details><summary>왜 입점했을까</summary><p>${esc(p.whyStocked)}</p>${p.compareNote?`<p><b>비교 메모</b><br>${esc(p.compareNote)}</p>`:""}</details>
   <div class="actions">
    <button class="btn fav ${favs.has(p.slug)?"on":""}" data-fav="${p.slug}">${favs.has(p.slug)?"찜 완료":"찜하기"}</button>
@@ -122,5 +180,5 @@ function render(){
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("tabAll").onclick=()=>{tab="all";render()};
 document.getElementById("tabFav").onclick=()=>{tab="fav";render()};
-render();
+render();renderCompare();
 </script></body></html>
