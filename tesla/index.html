@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Tesla? | 테슬라·전기차 아이템, 호환부터 확인</title>
+<meta name="description" content="모델3 하이랜드·모델Y 주니퍼 중심 전기차 꾸미기·수납·충전·차박 아이템 20개. 가격·호환 차종·주의점까지 한 화면에서 확인하세요.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#0b0d10;color:#f4f6f8;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 18px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:13px;color:#aeb6bf}.logo{font-weight:900;letter-spacing:-.03em;color:#fff;font-size:17px}.logo b{color:#e82127}
+.hero{padding:34px 0 26px;border-top:1px solid #23282f}.kicker{color:#ff4d52;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(44px,9vw,92px);line-height:.95;letter-spacing:-.055em;margin:14px 0 18px;font-weight:900}h1 .q{color:#e82127}
+.lead{font-size:clamp(17px,2.6vw,22px);line-height:1.55;color:#c7ced6;max-width:720px;margin:0}.lead b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 0}.stat{background:#14181d;border:1px solid #242a32;border-radius:18px;padding:16px}.stat strong{display:block;font-size:26px;letter-spacing:-.03em}.stat span{font-size:13px;color:#9aa4af;line-height:1.45;display:block;margin-top:4px}
+.notice{background:#fff3f3;color:#5f1114;border-radius:16px;padding:14px 16px;font-size:13.5px;line-height:1.65;margin:18px 0 0}.notice b{color:#b30f16}
+.controls{position:sticky;top:0;z-index:20;background:rgba(11,13,16,.92);backdrop-filter:blur(14px);padding:16px 0 12px;margin-top:26px;border-bottom:1px solid #23282f}
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #2b323b;background:#14181d;color:#fff;font-size:16px;outline:none}.search:focus{border-color:#e82127}
+.label{font-size:12px;font-weight:800;color:#8f99a5;letter-spacing:.08em;margin:14px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #2b323b;background:#14181d;color:#d6dde5;border-radius:999px;padding:9px 14px;font-size:14px;cursor:pointer;font-family:inherit}.chip.on{background:#e82127;border-color:#e82127;color:#fff;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 12px}.count{color:#9aa4af;font-size:14px}.count b{color:#fff}
+select{background:#14181d;color:#fff;border:1px solid #2b323b;border-radius:10px;padding:9px 10px;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:#14181d;border:1px solid #242a32;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.visual{height:150px;position:relative;padding:16px;display:flex;align-items:flex-end;overflow:hidden}
+.visual:after{content:"";position:absolute;width:220px;height:220px;border:34px solid rgba(255,255,255,.10);border-radius:50%;right:-80px;top:-90px}
+.visual .cat{position:relative;z-index:1;font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.visual .big{position:absolute;z-index:1;right:16px;bottom:8px;font-size:54px;font-weight:900;letter-spacing:-.06em;color:rgba(255,255,255,.22)}
+.v1{background:linear-gradient(135deg,#3b1114,#e82127)}.v2{background:linear-gradient(135deg,#10233a,#2563eb)}.v3{background:linear-gradient(135deg,#12352a,#0f9d72)}.v4{background:linear-gradient(135deg,#332211,#d97706)}.v5{background:linear-gradient(135deg,#2a1745,#7c3aed)}.v6{background:linear-gradient(135deg,#17202a,#52616f)}
+.body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}.badges{display:flex;gap:6px;flex-wrap:wrap}.badge{font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 8px;background:#222933;color:#cbd5e1}.badge.warn{background:#3a1719;color:#ffb4b8}.badge.info{background:#2b2413;color:#fcd34d}
+.name{font-size:18px;font-weight:850;line-height:1.35;letter-spacing:-.02em}.why{font-size:14px;line-height:1.6;color:#b8c1cb;margin:0}.compat{font-size:13px;line-height:1.55;color:#e5eaf0;background:#0f1216;border:1px solid #222933;border-radius:12px;padding:10px 11px}.compat b{color:#ff6b70}
+.caution{font-size:12.5px;line-height:1.55;color:#f0c36d;margin:0}.priceRow{margin-top:auto;padding-top:6px}.price{font-size:22px;font-weight:900;letter-spacing:-.03em}.checked{font-size:12px;color:#8f99a5;margin-top:3px}
+.btn{margin-top:12px;display:block;text-align:center;border-radius:13px;padding:13px;font-weight:850;font-size:14.5px;text-decoration:none;background:#e82127;color:#fff;border:1px solid #e82127}.btn.disabled{background:#1b2027;border-color:#2b323b;color:#9aa4af;cursor:default}
+.section{margin-top:54px}.section h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:0 0 10px}.section p{color:#aeb6bf;line-height:1.7;max-width:760px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}.step{background:#14181d;border:1px solid #242a32;border-radius:18px;padding:18px}.step b{display:block;margin-bottom:8px}.step span{color:#aeb6bf;font-size:14px;line-height:1.65}.step i{font-style:normal;color:#ff4d52;font-weight:900}
+table{width:100%;border-collapse:collapse;background:#14181d;border:1px solid #242a32;border-radius:18px;overflow:hidden;font-size:14px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid #232a33;vertical-align:top}th{color:#fff;background:#1a1f26}td{color:#c2cbd5;line-height:1.55}tr:last-child td{border-bottom:0}
+.footer{margin-top:54px;border-top:1px solid #23282f;padding-top:22px;color:#8f99a5;font-size:13px;line-height:1.75}
+.empty{display:none;text-align:center;padding:54px 16px;color:#9aa4af;border:1px dashed #2b323b;border-radius:20px}
+@media(max-width:640px){.wrap{padding:0 14px 70px}.stats{grid-template-columns:1fr 1fr 1fr;gap:7px}.stat{padding:12px}.stat strong{font-size:20px}.stat span{font-size:11.5px}.grid{grid-template-columns:1fr}.visual{height:128px}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body><div class="wrap">
+<div class="top"><div class="logo">Your Tesla<b>?</b></div><div>전기차 아이템 · 호환 먼저</div></div>
+<header class="hero">
+<div class="kicker">Model 3 Highland · Model Y Juniper</div>
+<h1>출고 직후,<br>뭘 사야 하지<span class="q">?</span></h1>
+<p class="lead">테슬라 액세서리는 <b>차종·연식이 틀리면 바로 반품</b>입니다. 모델3 하이랜드와 모델Y 주니퍼를 중심으로, 가격·호환·주의점을 먼저 확인하고 고르게 정리했습니다.</p>
+<div class="stats"><div class="stat"><strong>20개</strong><span>실내·수납·충전·차박·안전 아이템</span></div><div class="stat"><strong>2027.01.01</strong><span>가격 확인일 · 구매 전 재확인 필요</span></div><div class="stat"><strong>호환 우선</strong><span>하이랜드·주니퍼·공용 구분 표시</span></div></div>
+<div class="notice"><b>제휴 고지</b> · 이 페이지는 쿠팡파트너스 활동의 일환으로, 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다. 제품 가격은 확인일 기준이며 변동될 수 있습니다. 써보지 않은 제품은 써본 것처럼 쓰지 않습니다.</div>
+</header>
+
+<div class="controls" id="items">
+<input class="search" id="q" type="search" placeholder="제품명 검색 · 예: 콘솔, 선쉐이드, V2L">
+<div class="label">카테고리</div><div class="chips" id="cats"></div>
+<div class="label">내 차</div><div class="chips" id="models"></div>
+<div class="label">가격대</div><div class="chips" id="prices"></div>
+</div>
+<div class="row"><div class="count" id="count"></div><select id="sort"><option value="pick">추천순</option><option value="low">가격 낮은순</option><option value="high">가격 높은순</option></select></div>
+<main class="grid" id="grid"></main><div class="empty" id="empty">조건에 맞는 제품이 없어요. 필터를 하나 풀어보세요.</div>
+
+<section class="section"><h2>처음이면 이 순서로</h2><p>한 번에 다 사지 마세요. 출고 직후 불편한 것부터 채우고, 차박·충전은 사용 패턴이 정해진 뒤 고르는 게 돈이 덜 샙니다.</p>
+<div class="steps">
+<div class="step"><i>01</i><b>화면·콘솔부터</b><span>강화유리 필름과 콘솔 트레이는 매일 만지는 곳이라 체감이 가장 빠릅니다.</span></div>
+<div class="step"><i>02</i><b>오염 막기</b><span>TPE 매트, 머드 플랩, 도어 포켓으로 순정 실내·도장 오염을 먼저 줄이세요.</span></div>
+<div class="step"><i>03</i><b>열·햇빛 대책</b><span>유리루프 선쉐이드는 여름 전에, 프라이버시 커튼은 차박을 할 때 추가하세요.</span></div>
+<div class="step"><i>04</i><b>충전·전원은 마지막</b><span>V2L 가능 연식인지, 어댑터가 정품인지 확인한 뒤 고가 제품을 결정하세요.</span></div>
+</div></section>
+
+<section class="section"><h2>사기 전에 꼭 볼 것</h2>
+<table><thead><tr><th>구분</th><th>확인할 것</th><th>왜 중요한가</th></tr></thead><tbody>
+<tr><td><b>하이랜드 / 주니퍼</b></td><td>모델3 2024년식~, 모델Y 2025년식~ 전용인지</td><td>구형과 치수가 달라 장착이 안 될 수 있습니다.</td></tr>
+<tr><td><b>화면 인치</b></td><td>15.4인치와 16인치 옵션 구분</td><td>전후석 필름은 인치가 틀리면 그대로 못 씁니다.</td></tr>
+<tr><td><b>V2L</b></td><td>테슬라는 2027년식 모델3/Y만 공식 어댑터 사용 가능</td><td>기존 오너는 파워뱅크 같은 대안이 필요합니다.</td></tr>
+<tr><td><b>비정품 어댑터</b></td><td>CCS 젠더는 비정품 여부와 사용 조건 확인</td><td>충전 안전과 보증에 영향을 줄 수 있습니다.</td></tr>
+<tr><td><b>화재 안전 제품</b></td><td>효능 단정 문구보다 인증·용도·보관 위치 확인</td><td>고가 제품일수록 과장 광고를 걸러야 합니다.</td></tr>
+</tbody></table></section>
+
+<footer class="footer"><b style="color:#fff">Your Tesla?</b><br>전기차 꾸미기·액세서리를 호환 차종과 가격, 주의점까지 같이 봅니다.<br>가격 확인일 2027-01-01 · 쿠팡 판매 제품은 제휴 링크 연결 전 가격과 재고를 다시 확인합니다. 공식 제휴 불가 제품은 정보 콘텐츠로만 표시합니다.</footer>
+</div>
+<script>
+const P=[
+{n:"슈피겐 콘솔트레이 TO220H",c:"실내·수납",cat:"수납",p:"27,960~30,490원",min:27960,m:["하이랜드","주니퍼"],compat:"모델Y 주니퍼 · 모델3 하이랜드",why:"깊은 센터콘솔을 2단으로 나눠 매일 쓰는 물건을 바로 꺼내게 합니다.",caution:"구형 모델3/Y와 호환을 섞지 마세요.",v:1},
+{n:"GEF 센터콘솔 트레이 5in1 세트",c:"실내·수납",cat:"수납",p:"37,000~44,800원",min:37000,m:["하이랜드","주니퍼"],compat:"하이랜드 · 주니퍼 · 모델Y L",why:"콘솔·팔걸이·컵홀더 수납을 한 번에 정리하는 세트입니다.",caution:"세트 구성품이 차종 옵션별로 같은지 확인하세요.",v:2},
+{n:"Vihimai 전후석 강화유리 필름 세트",c:"실내·수납",cat:"실내",p:"24,500~28,900원",min:24500,m:["하이랜드","주니퍼"],compat:"주니퍼 · 하이랜드 · 모델Y L",why:"출고 직후 화면 지문·스크래치를 막는 대표 필수템입니다.",caution:"15.4인치와 16인치 옵션을 반드시 구분하세요.",v:3},
+{n:"Vihimai TPE 발매트 + 트렁크매트 풀세트",c:"실내·수납",cat:"매트",p:"143,000~152,000원",min:143000,m:["하이랜드","주니퍼"],compat:"주니퍼 · 하이랜드 옵션별",why:"순정 카펫 오염을 막고 물청소가 쉬운 풀세트입니다.",caution:"차종 옵션과 트렁크 구성 포함 범위를 확인하세요.",v:4},
+{n:"Vihimai 썬루프 선쉐이드",c:"실내·수납",cat:"실내",p:"39,600~45,000원",min:39600,m:["하이랜드","주니퍼"],compat:"주니퍼 · 하이랜드 · 모델Y L",why:"유리루프 열기와 눈부심을 줄이는 공통 고민 해결템입니다.",caution:"루프 형상이 다른 구형과 공용으로 보지 마세요.",v:5},
+{n:"Vihimai 도어 포켓 + 컵받침 + 탈출 스트랩 세트",c:"실내·수납",cat:"수납",p:"31,000원",min:31000,m:["하이랜드","주니퍼"],compat:"주니퍼 · 하이랜드",why:"도어 포켓 오염을 막고 작은 물건을 정리하는 실용 세트입니다.",caution:"탈출 스트랩은 사용법을 미리 확인해 두세요.",v:6},
+{n:"TEMAI 모니터 뒤 티슈·안경 수납함",c:"실내·수납",cat:"수납",p:"35,800원",min:35800,m:["주니퍼"],compat:"모델Y 주니퍼 · 모델Y L 전용",why:"티슈와 선글라스 둘 곳이 없는 모니터 뒤 빈틈을 씁니다.",caution:"하이랜드·구형 모델Y 전용 제품이 아닙니다.",v:1},
+{n:"Vihimai 머드 플랩 4세트",c:"외장",cat:"외장",p:"22,880~25,650원",min:22880,m:["주니퍼"],compat:"모델Y 주니퍼 전용",why:"바퀴 뒤 도장 오염과 튀는 이물질을 줄입니다.",caution:"주니퍼 전용이라 구형 모델Y에 맞지 않을 수 있습니다.",v:2},
+{n:"루캔필 휠커버 19인치 4개",c:"외장",cat:"외장",p:"75,100~89,000원",min:75100,m:["하이랜드","주니퍼"],compat:"모델Y/3 19인치 · 주니퍼 옵션 별도",why:"순정 휠 인상을 비교적 낮은 비용으로 바꾸는 외관 아이템입니다.",caution:"휠 인치와 주니퍼 전용 옵션을 확인하세요.",v:3},
+{n:"YZ 자석 범퍼 그릴망 방충망",c:"외장",cat:"외장",p:"가격 재확인 필요",min:35060,m:["주니퍼"],compat:"주니퍼 · 모델Y L",why:"앞 범퍼 흡입구로 들어가는 벌레와 이물질을 막습니다.",caution:"이전 확인가 35,060원 · 게시 전 가격 재확인 필요",v:4},
+{n:"Tesla Outlet 어댑터 (공식)",c:"충전·V2L",cat:"V2L",p:"145,000원",min:145000,m:["하이랜드","주니퍼"],compat:"2027년식 모델3/Y만",why:"공식 V2L로 차량 전원을 외부 기기에 쓰는 신규 수요 제품입니다.",caution:"기존 연식은 사용 불가 · 제휴 불가, 정보용으로만 표시",info:1,v:5},
+{n:"현대모비스 V2L 커넥터",c:"충전·V2L",cat:"V2L",p:"128,080원",min:128080,m:["공용"],compat:"현대·기아 V2L 지원 차종",why:"차박 전원을 따로 구매해야 하는 V2L 차종용 커넥터입니다.",caution:"테슬라용이 아닙니다. 차량 V2L 지원 여부를 확인하세요.",v:6},
+{n:"이볼루션 DUOSIDA 휴대용 충전기 16A",c:"충전·V2L",cat:"충전",p:"186,000~240,000원",min:186000,m:["공용"],compat:"5핀 차종 · 테슬라는 어댑터 필요",why:"집밥이 없는 오너의 비상용 휴대 충전 선택지입니다.",caution:"테슬라 연결 어댑터와 콘센트 용량을 확인하세요.",v:1},
+{n:"PURECUS CCS 급속 어댑터 젠더",c:"충전·V2L",cat:"충전",p:"51,110원",min:51110,m:["하이랜드","주니퍼","공용"],compat:"테슬라 NACS",why:"공공 급속 충전망을 쓰기 위한 어댑터 젠더입니다.",caution:"비정품 제품입니다. 충전 조건과 보증 영향을 확인하세요.",warn:1,v:2},
+{n:"YZ 모델Y 에어침대 매트리스",c:"캠핑",cat:"캠핑",p:"89,000원",min:89000,m:["주니퍼","공용"],compat:"모델Y 전용",why:"평탄화 차박의 핵심인 전용 핏 에어침대입니다.",caution:"연식별 실내 치수와 공기 주입 방식을 확인하세요.",v:3},
+{n:"Vihimai 도킹텐트 + 타프 세트",c:"캠핑",cat:"캠핑",p:"146,900원",min:146900,m:["주니퍼"],compat:"모델Y · 주니퍼 옵션 구분",why:"트렁크에 도킹해 차박 공간을 넓히는 세트입니다.",caution:"주니퍼 옵션과 설치 공간, 방수 범위를 확인하세요.",v:4},
+{n:"TEMAI 프라이버시 커튼 선쉐이드",c:"캠핑",cat:"캠핑",p:"38,150원",min:38150,m:["주니퍼"],compat:"모델Y · 주니퍼",why:"차박 사생활과 햇빛을 가리는 진입장벽 낮은 아이템입니다.",caution:"창 형상이 맞는 연식인지 확인하세요.",v:5},
+{n:"에코플로우 리버2 프로 768Wh",c:"충전·V2L",cat:"전원",p:"737,500원",min:737500,m:["공용"],compat:"전 차종 공용",why:"V2L이 안 되는 오너가 차박 전원을 따로 마련하는 대안입니다.",caution:"고가 제품이라 용량·출력·무게를 먼저 계산하세요.",v:6},
+{n:"파라텍 차량용 소화기 0.7kg",c:"안전",cat:"안전",p:"25,000원",min:25000,m:["공용"],compat:"전 차종 공용",why:"차량 화재 대비 기본 안전템으로 보관 위치까지 정해두면 좋습니다.",caution:"인증과 사용기한, 손이 닿는 보관 위치를 확인하세요.",v:1},
+{n:"HTC 리튬 배터리 화재전용 소화기",c:"안전",cat:"안전",p:"가격 재확인 필요",min:800000,m:["공용"],compat:"전 차종 공용",why:"배터리 화재 관심이 높은 오너가 비교하는 고가 안전 제품입니다.",caution:"이전 확인가 800,000원 · 효능을 단정하지 말고 인증을 확인하세요.",warn:1,v:2}
+];
+let cat="전체",model="전체",price="전체";
+const cats=["전체","실내·수납","외장","충전·V2L","캠핑","안전"];
+const models=["전체","하이랜드","주니퍼","공용"];
+const prices=["전체","3만원 이하","3~10만원","10만원 이상"];
+function chips(id,arr,get,set){const el=document.getElementById(id);el.innerHTML=arr.map(x=>`<button class="chip ${get()===x?'on':''}" data-v="${x}">${x}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{set(b.dataset.v);render()})}
+function priceOk(p){if(price==="전체")return true;if(price==="3만원 이하")return p.min<=30000;if(price==="3~10만원")return p.min>30000&&p.min<=100000;return p.min>100000}
+function render(){
+ chips("cats",cats,()=>cat,v=>cat=v);chips("models",models,()=>model,v=>model=v);chips("prices",prices,()=>price,v=>price=v);
+ const q=document.getElementById("q").value.trim().toLowerCase(),sort=document.getElementById("sort").value;
+ let list=P.filter(p=>(cat==="전체"||p.c===cat)&&(model==="전체"||p.m.includes(model))&&priceOk(p)&&(!q||(p.n+p.cat+p.compat+p.why).toLowerCase().includes(q)));
+ if(sort==="low")list=[...list].sort((a,b)=>a.min-b.min);if(sort==="high")list=[...list].sort((a,b)=>b.min-a.min);
+ document.getElementById("count").innerHTML=`<b>${list.length}개</b> 제품 · 가격 확인일 2027-01-01`;
+ document.getElementById("empty").style.display=list.length?"none":"block";
+ document.getElementById("grid").innerHTML=list.map((p,i)=>`<article class="card"><div class="visual v${p.v}"><span class="cat">${p.cat}</span><span class="big">${String(P.indexOf(p)+1).padStart(2,"0")}</span></div><div class="body">
+ <div class="badges"><span class="badge">${p.c}</span>${p.m.map(m=>`<span class="badge">${m}</span>`).join("")}${p.info?'<span class="badge info">정보용 · 제휴 불가</span>':''}${p.warn?'<span class="badge warn">주의 확인</span>':''}</div>
+ <div class="name">${p.n}</div><p class="why">${p.why}</p><div class="compat"><b>호환</b> · ${p.compat}</div><p class="caution">주의 · ${p.caution}</p>
+ <div class="priceRow"><div class="price">${p.p}</div><div class="checked">2027-01-01 확인 · 구매 전 가격·재고 재확인</div></div>
+ <span class="btn disabled">${p.info?"공식 정보로만 보기":"쿠팡파트너스 링크 준비 중"}</span></div></article>`).join("");
+}
+document.getElementById("q").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);render();
+</script></body></html>
